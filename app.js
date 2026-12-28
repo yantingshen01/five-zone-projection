@@ -442,7 +442,13 @@ on('copySource',async()=>{
  }
 });
 async function decodePhoto(src){
- const im=new Image();im.src=src;await im.decode();return im;
+ const im=new Image();
+ // A relative URL can redirect to a CDN. Request a canvas-safe texture
+ // before assigning src so WebGL and high-resolution export both work.
+ if(/^https?:$/.test(location.protocol)&&!src.startsWith('blob:')&&!src.startsWith('data:')){
+  im.crossOrigin='anonymous';
+ }
+ im.src=src;await im.decode();return im;
 }
 let requestController,pendingScene,activeIssue,loadingHD=false;
 function dismissIssue(){
