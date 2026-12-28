@@ -1312,8 +1312,10 @@ if(typeof requestIdleCallback==='function'){
 }
 // One equator-to-pole arc is 1/4 turn; the boundaries divide it into
 // 1/8 + 1/16 + 1/32 + 1/32 turns. Subdivide the open bands for reference.
-const rows=[0,11.25,22.5,33.75,50.625,56.25,61.875,78.75];
 const sides=[45,67.5];
+// The grid is complete even under the gold overlay. These parallels
+// must fade with the other white lines when the gold layer disappears.
+const gridParallels=[0,11.25,22.5,33.75,50.625,56.25,61.875,78.75,...sides];
 for(let j=0;j<=180;j++){
  const i=(181*j+180)*2;
  if(j<=90)legacy[i]=PI;
@@ -1491,7 +1493,7 @@ function graphics(){
    float row=abs(lat-11.25*clamp(floor(lat/11.25+.5),0.,3.));
    float band=clamp(floor((lat-45.)/5.625+.5),1.,3.);
    row=min(row,min(abs(lat-(45.+5.625*band)),abs(lat-78.75)));
-   if(lines.z<.5)row=min(row,zone);
+   row=min(row,zone);
    float col=abs(fract((uv.x-.5-lines.x)*16.+.5)-.5)/16.;
    float white=min(col/px.x,row/(180.*px.y)),gold=zone/(180.*px.y);
    float unit=lines.w;
@@ -1562,9 +1564,7 @@ function graphics(){
      float edge=max(.0001,fwidth(rho));
      color=mix(space,globe,1.-smoothstep(1.-edge,1.+edge,rho));
    }
-   // lines.z selects the gold parallels and must remain a binary flag.
-   // Each layer fades with its own under-stroke. A disappearing gold
-   // parallel must not turn into a white one as it passes 50% opacity.
+   // The gold layer fades over a complete, independently fading grid.
    if((mode==1||mode==5)&&(lines.y*guideAlpha.y>0.||lines.z*guideAlpha.x>0.))
      color=guides(color,uv,lineDx,lineDy);
    float alpha=1.;
@@ -1755,7 +1755,7 @@ function tiltedGrid(c,o,gold=false){
   if(angle===0){c.moveTo(0,-405);c.lineTo(0,405)}
   else if(Math.abs(angle)!==180)line(angle,-90,90,0);
  }
- const parallels=gold?sides:o.zones?rows:rows.concat(sides);
+ const parallels=gold?sides:gridParallels;
  for(const lat of parallels)for(const side of [-1,1]){
   line(lat,0,180,side);
   if(lat)line(-lat,0,180,side);
@@ -1860,7 +1860,7 @@ function drawLines(c,w,h,o){
    for(const offset of group)walkMeridian(grid,relativeLongitude(offset,o),line);
    ink(false,group[0]?1.72:1.91);
   }
-  for(const lat of o.zones?rows:rows.concat(sides)){latitude(lat);ink()}
+  for(const lat of gridParallels){latitude(lat);ink()}
  }
  // On alignment the back meridian lands on both banks of the cut.
  // Trace the actual near/far outlines (including the displaced equator).
