@@ -74,6 +74,26 @@ body[data-view="2"] .scale,body[data-view="2"] .readout>span{display:none}
 #view{position:absolute;display:block;width:100%;height:100%;inset:0;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 #view:active{cursor:grabbing}
 #view:focus-visible{outline-offset:-2px}
+.drag-demo{position:absolute;inset:0;pointer-events:none;user-select:none;opacity:0;container-type:inline-size}
+.demo-label{position:absolute;top:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.62em;white-space:nowrap;padding:.55em 1em;font-weight:550;font-size:clamp(12px,2cqw,15px);line-height:1.25;border:1px solid #ffdcab66;border-radius:30px;color:#fff;background:#0a111bec;box-shadow:0 3px 15px #07142642}
+.demo-label b{color:var(--gold);font-weight:650}
+.demo-label b:after{content:"·";margin-left:.62em}
+.demo-label b:empty{display:none}
+.demo-label svg{width:1.3em;height:1.3em;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s ease}
+.demo-contact{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;filter:drop-shadow(0 2px 3px #00102488)}
+.demo-contact:before,.demo-contact:after{content:"";position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%}
+.demo-contact:before{width:40px;height:40px;border:2px solid var(--gold);background:#ffbb4430;box-shadow:0 0 0 5px #fff4;transition:width .22s,height .22s,background .22s}
+.demo-contact:after{width:8px;height:8px;background:var(--gold);box-shadow:0 0 0 1px #30261966}
+.is-dragging .demo-contact:before{width:27px;height:27px;background:#ffc56177}
+.demo-contact svg{position:absolute;left:0;top:0;width:clamp(27px,5cqw,36px);height:auto;transform:translate(-8%,-7%);overflow:visible}
+.demo-contact .demo-thumb{width:clamp(53px,16cqw,78px);transform:translate(-25%,-21%);display:none;mask-image:linear-gradient(138deg,#000 45%,transparent 86%);-webkit-mask-image:linear-gradient(138deg,#000 45%,transparent 86%)}
+.is-touch .demo-thumb{display:block}
+.is-touch .demo-mouse{display:none}
+#replayDrag{margin:14px 0 0 8px;font-size:.855rem;border:1px solid #ffffff4d;background:#0c1118b8;color:#fff;min-height:37px;padding:0 12px}
+@container (max-width:380px){
+ .demo-label{top:2%;font-size:clamp(10px,3.6cqw,12px);padding:.48em .85em;gap:.46em}
+ .demo-label b:after{margin-left:.46em}
+}
 body[data-view="2"] #port{width:min(100%,calc(var(--available)*2));aspect-ratio:2;border-radius:12px}
 body[data-view="3"] #port{width:min(100%,var(--available));aspect-ratio:1;border-radius:50%}
 /* Limit the display to the globe's .915 diameter. Keep its export canvas intact. */

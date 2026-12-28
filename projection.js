@@ -1475,6 +1475,7 @@ function graphics(){
  uniform vec4 bend;
  uniform vec3 framing;
  uniform vec4 lines;
+ uniform float guideAlpha;
  uniform float wireMix;
  in vec2 xy;in vec3 uvw;out vec4 pixel;
  const float pi=3.141592653589793;
@@ -1557,7 +1558,10 @@ function graphics(){
      float edge=max(.0001,fwidth(rho));
      color=mix(space,globe,1.-smoothstep(1.-edge,1.+edge,rho));
    }
-   if((mode==1||mode==5)&&(lines.y>0.||lines.z>0.))color=guides(color,uv,lineDx,lineDy);
+   // lines.z selects the gold parallels and must remain a binary flag.
+   // Fade the composited guides, including their dark under-strokes.
+   if((mode==1||mode==5)&&guideAlpha>0.&&(lines.y>0.||lines.z>0.))
+     color=mix(color,guides(color,uv,lineDx,lineDy),guideAlpha);
    float alpha=1.;
    if(mode==5&&!gl_FrontFacing){
      // Feather just the translucent overlap at the moving rear cut.
@@ -1571,7 +1575,7 @@ function graphics(){
  const loc=key=>gl.getUniformLocation(pr,key);
  const mode=loc('mode'),cam=loc('cam'),rot=loc('turnX');
  const bend=loc('bend'),lines=loc('lines'),framing=loc('framing');
- const wireMix=loc('wireMix');
+ const wireMix=loc('wireMix'),guideAlpha=loc('guideAlpha');
  function shape(verts,indices,dynamic=false){
    const vao=gl.createVertexArray();gl.bindVertexArray(vao);
    const buffer=gl.createBuffer();
@@ -1652,6 +1656,7 @@ function graphics(){
   const gridOpacity=o.photo==='world' ? .56 : .77;
   gl.uniform4f(lines,initialFront(o.photo)/360,o.wire?1:o.grid?gridOpacity:0,
     o.zones||o.wire?1:0,Math.max(.43,Math.min(w/1440,h/810)));
+  gl.uniform1f(guideAlpha,guideOpacity(o));
   gl.uniform1f(wireMix,(view===0||view===1)&&o.wire?1:0);
   gl.uniform4f(cam,turn(rotate?state.front:o.yaw)*D,(rotate?state.tilt:o.pitch)*D,Math.tan(o.fov*D/2),w/h);
   gl.uniform1f(rot,turn(o.front)/360);
@@ -1751,11 +1756,19 @@ function tiltedGrid(c,o,gold=false){
   if(lat)line(-lat,0,180,side);
  }
 }
+// Keep grid-only inspection usable throughout a drag. Export states and
+// all other callers without a transient opacity get the original artwork.
+function guideOpacity(o){
+ return o.wire?1:clamp(o.lineOpacity??1,0,1);
+}
 // Exactly the same reference curves as the terrain version, in a 1440 x 810 frame.
 function drawLines(c,w,h,o){
+ const alpha=guideOpacity(o);
+ if(alpha===0)return;
  // The 45° and 67.5° boundaries use the same positions as the texture.
  const grid=projection(o),bound=grid;
  c.save();c.translate(w*.5,h*.5);c.scale(w/1440,h/810);c.lineJoin='round';c.lineCap='round';
+ c.globalAlpha*=alpha;
  // Match the first frame of the rolling mesh. Leave the gold boundaries
  // at their original opacity, even at the centre of the picture.
  function depthInk(rgb,alpha){

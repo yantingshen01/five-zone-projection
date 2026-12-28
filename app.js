@@ -63,11 +63,30 @@ const home=id=>id==='world'?143.287:initialFront(id);
 function fresh(){leveling=null;st.front=st.yaw=home(st.photo);st.pitch=st.tilt=0;st.fov=72;stopJourney();clearZoom();updateHint();invalidate()}
 function setMesh(){st.rect=st.shape===100;geometry=projection(st)}
 function invalidate(){if(!raf)raf=requestAnimationFrame(draw)}
+// Keep temporary visibility out of the persistent layer switches, practice
+// snapshots and exports. A new drag can reverse a fade before it finishes.
+const lineFade=(()=>{
+ let from=1,to=1,stamp=0;
+ function sample(time){
+  if(from===to)return to;
+  const t=clamp((time-stamp)/300,0,1);
+  if(t===1)return from=to;
+  return from+(to-from)*curve(t);
+ }
+ return (time,dragging)=>{
+  const next=dragging?0:1;
+  const value=sample(time);
+  if(next!==to){from=value;to=next;stamp=time}
+  if(from!==to)invalidate();
+  return value;
+ };
+})();
 const oneDecimal=Object.fromEntries(['en','zh-CN','ja','es'].map(lang=>[lang,new Intl.NumberFormat(lang,{minimumFractionDigits:1,maximumFractionDigits:1})]));
 const decimal=n=>oneDecimal[uiLang].format(n);
 function draw(time){
  raf=0;
  if(!photo||!gpu)return;
+ dragIntro.advance(time);
  advanceLevel(time);
  advanceJourney(time);
  if(autoplay){
@@ -86,7 +105,9 @@ function draw(time){
  const w=Math.round(Math.min(width*Math.min(2.5,density*zoom),1600,1600*ratio)),h=Math.round(w/ratio);
  if(view.width!==w||view.height!==h){view.width=w;view.height=h}
  setMesh();
- gpu.render(view,mode,st);
+ const lineOpacity=lineFade(time,!st.wire&&(dragIntro.dragging||start?.moved||pinch?.moved));
+ gpu.render(view,mode,{...st,lineOpacity});
+ dragIntro.position();
  const [a,b]=mode===0?chartToWorld(0,0,st.travel?{front:st.travel.yaw,tilt:st.travel.pitch}:st):chartToWorld(0,0,{front:st.yaw,tilt:st.pitch});
  const angle=st.photo==='world'?msg(a<0?'west':'east',{n:decimal(Math.abs(a))}):msg('heading',{n:decimal(Math.round((a+360)*10)%3600/10)});
  const bearing=mode===2?'2 : 1':angle;
@@ -853,7 +874,10 @@ view.onpointerdown=e=>{
  play(false);view.setPointerCapture(e.pointerId);
  const x=e.clientX,y=e.clientY;
  contacts.set(e.pointerId,{x,y});
- if(contacts.size>=2){start=null;previousTap=null;pinch={...pinchInfo(),zoom,offsetX,offsetY,fov:st.fov};return}
+ if(contacts.size>=2){
+  const moved=start?.moved||pinch?.moved;
+  start=null;previousTap=null;pinch={...pinchInfo(),zoom,offsetX,offsetY,fov:st.fov,moved};return;
+ }
  const r=view.getBoundingClientRect(),u=(x-r.left)/r.width,v=(y-r.top)/r.height;
  const point=mode===0?unproject(u,v):null,parallel=point?dragParallel(point[1]):null;
  const elevation=mode===0?st.travel?.pitch??st.tilt:st.pitch;
@@ -884,6 +908,7 @@ view.onpointermove=e=>{
  contacts.set(e.pointerId,{x,y});
  if(contacts.size===2&&pinch){
   const p=pinchInfo();
+  if(Math.abs(p.dist-pinch.dist)>3||Math.hypot(p.x-pinch.x,p.y-pinch.y)>3)pinch.moved=true;
   if(mode===1){stopJourney();st.fov=clamp(pinch.fov*pinch.dist/p.dist,25,110)}
   else if(mode!==3){
    zoom=clamp(pinch.zoom*p.dist/pinch.dist,1,4);
@@ -919,8 +944,14 @@ function finish(e){
  if(start&&!start.moved&&e.type==='pointerup'&&performance.now()-start.time<460)tap(e.clientX,e.clientY);
  else if(start?.moved&&e.type==='pointerup'){attractLevel();practice.observe('drag')}
  start=null;pinch=null;
+ invalidate();
 }
 view.onpointerup=view.onpointercancel=view.onlostpointercapture=finish;
+function cancelDrag(){
+ if(!contacts.size)return;
+ contacts.clear();start=null;pinch=null;previousTap=null;invalidate();
+}
+window.addEventListener('blur',cancelDrag);
 view.addEventListener('wheel',e=>{
  if(mode===3||!photo)return;e.preventDefault();
  if(mode===2){zoom=clamp(zoom*Math.exp(-e.deltaY*.0018),1,4);transform();invalidate()}
@@ -980,7 +1011,7 @@ async function renderExport(frame){
  }
 }
 on('share',async()=>{try{await navigator.share({files:[shareFile]})}catch(e){if(e.name!=='AbortError')$('size').textContent=msg('saveHint')}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false);else invalidate()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelDrag();play(false)}else invalidate()});
 function init(){
  try{
   gpu=graphics();
@@ -1016,4 +1047,5 @@ function refreshUiLanguage(){
 }
 practice.init();library.init();buildGallery();init();setMesh();play(false);sync();
 if(landscape.matches)focusView(true);
-if(gpu)select('world');
+dragIntro.init();
+if(gpu)select('world').then(dragIntro.ready);
