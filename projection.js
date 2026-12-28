@@ -1475,7 +1475,7 @@ function graphics(){
  uniform vec4 bend;
  uniform vec3 framing;
  uniform vec4 lines;
- uniform float guideAlpha;
+ uniform vec2 guideAlpha;
  uniform float wireMix;
  in vec2 xy;in vec3 uvw;out vec4 pixel;
  const float pi=3.141592653589793;
@@ -1508,10 +1508,14 @@ function graphics(){
    float gain=mix(approach,nearEdge,side)*(1.-fade*behind);
    if(mode==1)gain=1.055;
    float light=min(1.,lines.y*gain)*density;
+   vec3 base=rgb;
    rgb=mix(rgb,vec3(.02,.08,.13),.29*light*stroke(white,2.1*unit));
    rgb=mix(rgb,vec3(1.),light*stroke(white,1.55*unit));
+   rgb=mix(base,rgb,guideAlpha.y);
+   vec3 gridLayer=rgb;
    rgb=mix(rgb,vec3(.14,.08,0.),.62*lines.z*stroke(gold,4.6*unit));
-   return mix(rgb,vec3(1.,.816,.427),lines.z*stroke(gold,2.85*unit));
+   rgb=mix(rgb,vec3(1.,.816,.427),lines.z*stroke(gold,2.85*unit));
+   return mix(gridLayer,rgb,guideAlpha.x);
  }
  void main(){
    vec2 uv;
@@ -1559,9 +1563,10 @@ function graphics(){
      color=mix(space,globe,1.-smoothstep(1.-edge,1.+edge,rho));
    }
    // lines.z selects the gold parallels and must remain a binary flag.
-   // Fade the composited guides, including their dark under-strokes.
-   if((mode==1||mode==5)&&guideAlpha>0.&&(lines.y>0.||lines.z>0.))
-     color=mix(color,guides(color,uv,lineDx,lineDy),guideAlpha);
+   // Each layer fades with its own under-stroke. A disappearing gold
+   // parallel must not turn into a white one as it passes 50% opacity.
+   if((mode==1||mode==5)&&(lines.y*guideAlpha.y>0.||lines.z*guideAlpha.x>0.))
+     color=guides(color,uv,lineDx,lineDy);
    float alpha=1.;
    if(mode==5&&!gl_FrontFacing){
      // Feather just the translucent overlap at the moving rear cut.
@@ -1656,7 +1661,7 @@ function graphics(){
   const gridOpacity=o.photo==='world' ? .56 : .77;
   gl.uniform4f(lines,initialFront(o.photo)/360,o.wire?1:o.grid?gridOpacity:0,
     o.zones||o.wire?1:0,Math.max(.43,Math.min(w/1440,h/810)));
-  gl.uniform1f(guideAlpha,guideOpacity(o));
+  gl.uniform2f(guideAlpha,guideOpacity(o),guideOpacity(o,true));
   gl.uniform1f(wireMix,(view===0||view===1)&&o.wire?1:0);
   gl.uniform4f(cam,turn(rotate?state.front:o.yaw)*D,(rotate?state.tilt:o.pitch)*D,Math.tan(o.fov*D/2),w/h);
   gl.uniform1f(rot,turn(o.front)/360);
@@ -1758,17 +1763,18 @@ function tiltedGrid(c,o,gold=false){
 }
 // Keep grid-only inspection usable throughout a drag. Export states and
 // all other callers without a transient opacity get the original artwork.
-function guideOpacity(o){
- return o.wire?1:clamp(o.lineOpacity??1,0,1);
+function guideOpacity(o,grid=false){
+ return o.wire?1:clamp((grid?o.gridLineOpacity:null)??o.lineOpacity??1,0,1);
 }
 // Exactly the same reference curves as the terrain version, in a 1440 x 810 frame.
 function drawLines(c,w,h,o){
- const alpha=guideOpacity(o);
- if(alpha===0)return;
+ const gridAlpha=o.grid?guideOpacity(o,true):0,zoneAlpha=o.zones?guideOpacity(o):0;
+ if(!gridAlpha&&!zoneAlpha)return;
  // The 45° and 67.5° boundaries use the same positions as the texture.
  const grid=projection(o),bound=grid;
  c.save();c.translate(w*.5,h*.5);c.scale(w/1440,h/810);c.lineJoin='round';c.lineCap='round';
- c.globalAlpha*=alpha;
+ const baseAlpha=c.globalAlpha;
+ c.globalAlpha=baseAlpha*gridAlpha;
  // Match the first frame of the rolling mesh. Leave the gold boundaries
  // at their original opacity, even at the centre of the picture.
  function depthInk(rgb,alpha){
@@ -1845,9 +1851,9 @@ function drawLines(c,w,h,o){
    c.closePath();c.fillStyle='#0c4453';c.fill();
   }
  }
- if(o.grid&&o.tilt){
+ if(gridAlpha&&o.tilt){
   tiltedGrid(c,o);ink();
- }else if(o.grid){
+ }else if(gridAlpha){
   const line=(start,x,y)=>start?c.moveTo(x,y):c.lineTo(x,y);
   for(const group of longitudeSets){
    c.beginPath();
@@ -1860,7 +1866,7 @@ function drawLines(c,w,h,o){
  // Trace the actual near/far outlines (including the displaced equator).
  // The clip takes half the stroke, so double its width. Fade by angular
  // distance, without snapping the panorama or changing horizontal speed.
- if(o.grid){
+ if(gridAlpha){
   const offset=o.front-initialFront(o.photo);
   const gap=Math.abs(offset-22.5*Math.round(offset/22.5));
   const opacity=1-easeArc((gap-.08)/.52);
@@ -1879,7 +1885,8 @@ function drawLines(c,w,h,o){
    c.restore();
   }
  }
- if(o.zones){
+ if(zoneAlpha){
+  c.globalAlpha=baseAlpha*zoneAlpha;
   if(o.tilt){tiltedGrid(c,o,true);ink(true)}
   else for(const lat of sides){latitude(lat);ink(true)}
  }

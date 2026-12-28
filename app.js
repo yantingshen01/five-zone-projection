@@ -65,22 +65,26 @@ function setMesh(){st.rect=st.shape===100;geometry=projection(st)}
 function invalidate(){if(!raf)raf=requestAnimationFrame(draw)}
 // Keep temporary visibility out of the persistent layer switches, practice
 // snapshots and exports. A new drag can reverse a fade before it finishes.
-const lineFade=(()=>{
- let from=1,to=1,stamp=0;
+const fadeMs=300,restMs=90;
+function makeLineFade(){
+ let from=1,to=1,stamp=0,duration=fadeMs;
  function sample(time){
   if(from===to)return to;
-  const t=clamp((time-stamp)/300,0,1);
-  if(t===1)return from=to;
+  const t=clamp((time-stamp)/duration,0,1);
+  if(t===1)return to;
   return from+(to-from)*curve(t);
  }
- return (time,dragging)=>{
-  const next=dragging?0:1;
+ return (time,next,since=time,span=fadeMs)=>{
+  if(next!==to){
+   from=sample(since);to=next;stamp=since;duration=span;
+  }
   const value=sample(time);
-  if(next!==to){from=value;to=next;stamp=time}
-  if(from!==to)invalidate();
+  if(value!==to)invalidate();
   return value;
  };
-})();
+}
+const zoneFade=makeLineFade(),gridFade=makeLineFade();
+let lastLineMove=-Infinity;
 const oneDecimal=Object.fromEntries(['en','zh-CN','ja','es'].map(lang=>[lang,new Intl.NumberFormat(lang,{minimumFractionDigits:1,maximumFractionDigits:1})]));
 const decimal=n=>oneDecimal[uiLang].format(n);
 function draw(time){
@@ -105,8 +109,16 @@ function draw(time){
  const w=Math.round(Math.min(width*Math.min(2.5,density*zoom),1600,1600*ratio)),h=Math.round(w/ratio);
  if(view.width!==w||view.height!==h){view.width=w;view.height=h}
  setMesh();
- const lineOpacity=lineFade(time,!st.wire&&(dragIntro.dragging||start?.moved||pinch?.moved));
- gpu.render(view,mode,{...st,lineOpacity});
+ const dragging=!st.wire&&(dragIntro.dragging||start?.moved||pinch?.moved);
+ const lineOpacity=zoneFade(time,dragging?0:1);
+ // Allow brief gaps between pointer events, including on slow touch screens.
+ // Include that grace period in the 300 ms from last movement to clear.
+ const held=dragging&&!dragIntro.dragging;
+ const restStart=lastLineMove+restMs;
+ const resting=held&&time>=restStart;
+ const gridLineOpacity=resting?gridFade(time,0,restStart,fadeMs-restMs):gridFade(time,dragging ? .5 : 1);
+ if(held&&!resting&&st.grid)invalidate();
+ gpu.render(view,mode,{...st,lineOpacity,gridLineOpacity});
  dragIntro.position();
  const [a,b]=mode===0?chartToWorld(0,0,st.travel?{front:st.travel.yaw,tilt:st.travel.pitch}:st):chartToWorld(0,0,{front:st.yaw,tilt:st.pitch});
  const angle=st.photo==='world'?msg(a<0?'west':'east',{n:decimal(Math.abs(a))}):msg('heading',{n:decimal(Math.round((a+360)*10)%3600/10)});
@@ -907,9 +919,15 @@ function dragElevation(y,delta,overview){
  }
 }
 view.onpointermove=e=>{
- if(!contacts.has(e.pointerId))return;
+ const previous=contacts.get(e.pointerId);
+ if(!previous)return;
  const x=e.clientX,y=e.clientY;
- contacts.set(e.pointerId,{x,y});
+ // Ignore pressure-only events and subpixel tremor without losing slow drags.
+ const anchorX=previous.anchorX??previous.x,anchorY=previous.anchorY??previous.y;
+ if(Math.hypot(x-anchorX,y-anchorY)>=.65){
+  lastLineMove=performance.now();
+  contacts.set(e.pointerId,{x,y});
+ }else contacts.set(e.pointerId,{x,y,anchorX,anchorY});
  if(contacts.size===2&&pinch){
   const p=pinchInfo();
   if(Math.abs(p.dist-pinch.dist)>3||Math.hypot(p.x-pinch.x,p.y-pinch.y)>3)pinch.moved=true;
