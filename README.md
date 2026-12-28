@@ -8,6 +8,12 @@ Drag to rotate the map. Scroll in to roll it into a sphere, then scroll back out
 
 [Hugging Face app](https://thefan123-five-zone-projection.static.hf.space/index.html?lang=en) · [中文地图](https://yantingshen01.github.io/five-zone-projection/?lang=zh-CN) · [Project overview](docs/overview.md) · [Compare the projections](docs/five-zones.svg)
 
+## From five zones to a rectangle
+
+[![The globe separates at 45° and 67.5° north and south. The five pieces flatten, then the polar caps slide into two oval openings to complete a rectangular map.](docs/five-zones-to-rectangle.webp)](https://yantingshen01.github.io/five-zone-projection/?lang=en)
+
+The gold lines mark the four shared boundaries. The animation pulls the zones apart so you can see how they fit. To explore the finished 16∶9 map, [open the viewer](https://yantingshen01.github.io/five-zone-projection/?lang=en) and choose **Rectangle**.
+
 ## Technical note
 
 <a href="docs/Five-Zone-Projection-Technical-Note.pdf"><img src="docs/Five-Zone-Projection-Cover.png" width="240" alt="Five-Zone Projection technical note. A world map centered at 150° E shows both poles and four gold zone boundaries."></a>
