@@ -14,6 +14,37 @@ Drag to rotate the map. Scroll in to roll it into a globe, then scroll back out 
 
 [Hugging Face app](https://thefan123-five-zone-projection.static.hf.space/index.html?lang=en) · [中文地图](https://yantingshen01.github.io/five-zone-projection/?lang=zh-CN) · [Project overview](docs/overview.md) · [Compare the projections](docs/five-zones.svg)
 
+## 360° photography
+
+See the sky, the ground and the entire horizon in one frame. **Pick a scene and drag to look around.** You can also import your own 360° photo or preview a 2∶1 environment panorama for a game.
+
+<p align="center">
+  <a href="https://yantingshen01.github.io/five-zone-projection/?lang=en&amp;scene=venice_sunset"><img width="49%" src="docs/scene-venice.webp" alt="Open the waterfront in Venice at sunset"></a>
+  <a href="https://yantingshen01.github.io/five-zone-projection/?lang=en&amp;scene=ballroom"><img width="49%" src="docs/scene-ballroom.webp" alt="Open a sunlit Victorian ballroom with a chandelier and parquet floor"></a><br>
+  <a href="https://yantingshen01.github.io/five-zone-projection/?lang=en&amp;scene=alps_field"><img width="49%" src="docs/scene-alps.webp" alt="Open a sunny meadow in the Alps"></a>
+  <a href="https://yantingshen01.github.io/five-zone-projection/?lang=en&amp;scene=shanghai_bund"><img width="49%" src="docs/scene-shanghai.webp" alt="Open the Shanghai skyline from the Bund at night"></a>
+</p>
+
+### Chapel Rotunda
+
+Watch the skylight above and the iron grille underfoot. Both turn around their own centers. In the original photo below, each stretches across an entire edge.
+
+[![The five-zone view pans left and right inside the chapel, keeping the dome and the circular grille in view.](docs/rotunda-pan.webp)](https://yantingshen01.github.io/five-zone-projection/?lang=en&scene=sepulchral_chapel_rotunda)
+
+**Original 2∶1 panorama** · [Andreas Mischok / Poly Haven](https://polyhaven.com/a/sepulchral_chapel_rotunda) · [Explore the chapel ↗](https://yantingshen01.github.io/five-zone-projection/?lang=en&scene=sepulchral_chapel_rotunda)
+
+![The original equirectangular photograph of the chapel, with the ceiling at the top and the iron grille along the bottom.](online/full/sepulchral_chapel_rotunda.jpg)
+
+### Leadenhall Market
+
+Follow the glass roof as the view swings from one arcade to the next. You can see where the passages meet overhead and trace each one down to the cobblestones.
+
+[![A left-to-right pan beneath the glass roof of Leadenhall Market in London.](docs/market-pan.webp)](https://yantingshen01.github.io/five-zone-projection/?lang=en&scene=leadenhall_market)
+
+**Original 2∶1 panorama** · [Andreas Mischok / Poly Haven](https://polyhaven.com/a/leadenhall_market) · [Explore the market ↗](https://yantingshen01.github.io/five-zone-projection/?lang=en&scene=leadenhall_market)
+
+![The original equirectangular photograph of the market, with the glass roof stretched across the upper edge.](full/market.jpg)
+
 ## Technical note
 
 <a href="docs/Five-Zone-Projection-Technical-Note.pdf"><img src="docs/Five-Zone-Projection-Cover.png" width="240" alt="Five-Zone Projection technical note. A world map centered at 150° E shows both poles and four gold zone boundaries."></a>
@@ -43,7 +74,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open [the local viewer](http://127.0.0.1:8000/) in a browser with WebGL 2 enabled. No build step or API key is required. The same files work as a [static Hugging Face Space](https://huggingface.co/docs/hub/spaces-sdks-static).
 
-The app includes a world texture and 29 photographs. Additional images are loaded from Poly Haven over the network. The browser stores the chosen language, favorites and recent online scene references when local storage is available. A photo you import is processed in this tab and is cleared on reload.
+The app includes a world texture and 29 photographs. To open a bundled photograph directly, use its Poly Haven asset ID, for example `?lang=en&scene=sepulchral_chapel_rotunda`. Other links open the world map. Additional images are loaded from Poly Haven over the network. The browser stores the chosen language, favorites and recent online scene references when local storage is available. A photo you import is processed in this tab and is cleared on reload.
 
 ## How the projection works
 

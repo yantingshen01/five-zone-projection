@@ -31,6 +31,7 @@ The [Poly Haven asset license](https://polyhaven.com/license) places the HDRIs u
 | [Rogland Clear Night](https://polyhaven.com/a/rogland_clear_night) | Greg Zaal | [`full/rogland_clear_night.jpg`](full/rogland_clear_night.jpg) |
 | [Satara Night (No Lamps)](https://polyhaven.com/a/satara_night_no_lamps) | Greg Zaal | [`online/full/satara_night_no_lamps.jpg`](online/full/satara_night_no_lamps.jpg) |
 | [Sepulchral Chapel Basement](https://polyhaven.com/a/sepulchral_chapel_basement) | Andreas Mischok | [`full/chapel.jpg`](full/chapel.jpg) |
+| [Sepulchral Chapel Rotunda](https://polyhaven.com/a/sepulchral_chapel_rotunda) | Andreas Mischok | [`online/full/sepulchral_chapel_rotunda.jpg`](online/full/sepulchral_chapel_rotunda.jpg) |
 | [Shanghai Bund](https://polyhaven.com/a/shanghai_bund) | Greg Zaal | [`full/shanghai_bund.jpg`](full/shanghai_bund.jpg) |
 | [Shanghai Riverside](https://polyhaven.com/a/shanghai_riverside) | Alex Radosnov | [`online/full/shanghai_riverside.jpg`](online/full/shanghai_riverside.jpg) |
 | [Small Cathedral](https://polyhaven.com/a/small_cathedral) | Sergej Majboroda | [`full/small_cathedral.jpg`](full/small_cathedral.jpg) |
@@ -40,7 +41,6 @@ The [Poly Haven asset license](https://polyhaven.com/license) places the HDRIs u
 | [Tears of Steel Bridge](https://polyhaven.com/a/tears_of_steel_bridge) | Greg Zaal | [`online/full/tears_of_steel_bridge.jpg`](online/full/tears_of_steel_bridge.jpg) |
 | [The Sky Is On Fire](https://polyhaven.com/a/the_sky_is_on_fire) | Greg Zaal | [`online/full/the_sky_is_on_fire.jpg`](online/full/the_sky_is_on_fire.jpg) |
 | [Umhlanga Sunrise](https://polyhaven.com/a/umhlanga_sunrise) | Greg Zaal | [`full/umhlanga_sunrise.jpg`](full/umhlanga_sunrise.jpg) |
-| [Ushaka Sea World Aquarium](https://polyhaven.com/a/ushaka_sea_world_aquarium) | Dario Barresi (photography), Jarod Guest (processing) | [`online/full/ushaka_sea_world_aquarium.jpg`](online/full/ushaka_sea_world_aquarium.jpg) |
 | [Venice Sunset](https://polyhaven.com/a/venice_sunset) | Greg Zaal | [`full/venice.jpg`](full/venice.jpg) |
 | [Winter Lake 01](https://polyhaven.com/a/winter_lake_01) | Sergej Majboroda | [`online/full/winter_lake_01.jpg`](online/full/winter_lake_01.jpg) |
 | [Xiequ Yuan](https://polyhaven.com/a/xiequ_yuan) | Greg Zaal | [`full/xiequ_yuan.jpg`](full/xiequ_yuan.jpg) |

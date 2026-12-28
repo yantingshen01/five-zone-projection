@@ -814,7 +814,7 @@ body.focus[data-view="3"] #port{width:min(100vw,100dvh);border-radius:0}
  :root:not(:lang(zh-CN)) #online .title{gap:6px}
  :root:not(:lang(zh-CN)) #online .title h2{font-size:1rem}
  #online .provider{margin-left:0}
- :root:not(:lang(zh-CN)) #online .title>[data-icon],:root:not(:lang(zh-CN)) #online .license{display:none}
+ :root:not(:lang(zh-CN)) #online .title>span[data-icon],:root:not(:lang(zh-CN)) #online .license{display:none}
 }
 @media(max-width:440px){
  .brand h1{font-size:.92rem}

@@ -1076,7 +1076,11 @@ function refreshUiLanguage(){
 practice.init();library.init();buildGallery();init();setMesh();play(false);sync();
 if(landscape.matches)focusView(true);
 dragIntro.init();
-if(gpu)select('world',null,{initial:true}).then(dragIntro.ready);
+if(gpu){
+ const firstScene=library.entryScene(new URL(location.href).searchParams.get('scene'));
+ if(firstScene!=='world'){st.grid=false;st.zones=false}
+ select(firstScene,null,{initial:true}).then(dragIntro.ready);
+}
 const usageChoice=document.querySelector('.usage-choice');
 if(usageChoice){
  usageChoice.hidden=!gpu||!window.mapUsage||!!window.embedded||location.protocol==='file:';

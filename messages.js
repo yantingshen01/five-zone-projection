@@ -173,7 +173,6 @@ const {msg,categoryLabel,sceneLabel,sceneAliases}=(()=>{
   sunflowers: ["Sunflowers", "向日葵花田", "ひまわり畑", "Girasoles"],
   chinese_garden: ["Garden Pavilion", "池畔凉亭", "池畔の東屋", "Pabellón del jardín"],
   modern_buildings_night: ["Berlin Riverfront", "柏林河畔", "ベルリンの川辺", "Ribera de Berlín"],
-  ushaka_sea_world_aquarium: ["Ushaka Aquarium", "幽蓝水族馆", "水族館", "Acuario de Ushaka"],
   winter_lake_01: ["Winter Lake", "冰湖霞光", "冬の湖", "Lago invernal"],
   tears_of_steel_bridge: ["Canal in Autumn", "运河秋色", "秋の運河", "Canal en otoño"],
   kiara_8_sunset: ["Valley Sunset", "山谷落日", "谷に沈む夕日", "Ocaso en el valle"],

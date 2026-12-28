@@ -4,7 +4,8 @@ const library = (() => {
  const sceneBySlug=new Map(Object.entries(catalogue).filter(([id])=>id!=='world').map(([id,entry])=>[entry.source,id]));
  const bundled=new Set(panoramaIndex.slice(0,13).map(row=>row[0]));
  const rows=new Map(panoramaIndex.map(row=>[row[0],row]));
- const valid=slug=>/^[a-z0-9_-]{1,100}$/.test(slug);
+ // Ignore the retired photo even in bookmarks, older history and pasted links.
+ const valid=slug=>slug!=='ushaka_sea_world_aquarium'&&/^[a-z0-9_-]{1,100}$/.test(slug);
  const historyKey='fivezone.recent.v1';
  let recent=[];
  const cdn=(key,w)=>'https://cdn.polyhaven.com/asset_img/primary/'+key+'.png?width='+w+'&format=jpg';
@@ -29,6 +30,10 @@ const library = (() => {
   const id=asId(slug);
   if(!catalogue[id])catalogue[id]={source:slug,title:label(slug),yaw:0,online:true,thumb:thumbnail(slug)};
   return id;
+ }
+ // A shared scene link can only point to a photograph shipped with the viewer.
+ function entryScene(slug){
+  return sceneBySlug.get(slug)||(bundled.has(slug)?register(slug):'world');
  }
  function addToScenes(id){
   if(order.includes(id))return;
@@ -334,5 +339,5 @@ const library = (() => {
    if(file?.type.startsWith('image/')){e.preventDefault();select('local',file)}
   });
  }
- return {restore,restoreFavorite,refreshFavorites,refreshLanguage,addToScenes,remember,load,init,available,open,openLink,search,asId,sourceName};
+ return {restore,restoreFavorite,refreshFavorites,refreshLanguage,entryScene,addToScenes,remember,load,init,available,open,openLink,search,asId,sourceName};
 })();
