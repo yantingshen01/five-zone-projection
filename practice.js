@@ -126,17 +126,16 @@ const dragIntro=(()=>{
     <button id="dragGotIt" class="primary" hidden></button>
     <button id="skipDragDemo">${icon('close')}</button>`;
   body.append(welcome);
-  $('startDragDemo').onclick=$('dragGotIt').onclick=proceed;
   function skip(){window.mapUsage?.engage();window.mapUsage?.once('skipped');stop()}
-  $('skipDragDemo').onclick=skip;
   welcome.oncancel=e=>{e.preventDefault();skip()};
-  // The browser routes clicks on the inert page to the dialog backdrop.
-  // Only the map is a second target. Never forward this tap to the canvas.
+  // One native modal covers both the animation and the pause after it.
+  // A tap on the backdrop, caption or button consumes exactly one step.
   welcome.onclick=e=>{
-   if(e.target!==welcome)return;
-   const r=port.getBoundingClientRect();
-   if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)proceed();
+   e.stopPropagation();
+   if(!nextStep&&e.target.closest('#skipDragDemo'))skip();
+   else proceed();
   };
+  welcome.onkeydown=e=>{if(e.repeat&&['Enter',' '].includes(e.key))e.preventDefault()};
   resize=new ResizeObserver(placePrompt);
   window.addEventListener('resize',placePrompt);
   window.addEventListener('scroll',placePrompt,{passive:true});
@@ -173,7 +172,7 @@ const dragIntro=(()=>{
   },600);
  }
  function available(){
-  return !run&&photo&&!pendingScene&&!document.hidden&&!document.querySelector('dialog[open]')&&mode===0&&!st.travel&&zoom===1&&!st.wire&&!contacts.size;
+  return !run&&photo&&!pendingScene&&!document.hidden&&!document.querySelector('dialog[open]:not(#dragWelcome)')&&mode===0&&!st.travel&&zoom===1&&!st.wire&&!contacts.size;
  }
  function placePrompt(){
   if(!welcome.open)return;
@@ -184,7 +183,8 @@ const dragIntro=(()=>{
   welcome.style.left=Math.round(clamp(x,6,document.documentElement.clientWidth-w-6))+'px';
   welcome.style.top=Math.round(Math.max(6,y))+'px';
  }
- // 0 invites the visitor, 1 and 2 wait for acknowledgement after each axis.
+ // 0 invites the visitor. The two acknowledgements remain available even
+ // if the visitor taps before the corresponding stroke has finished.
  function prompt(step){
   nextStep=step;
   const coarse=touch.matches;
@@ -194,11 +194,12 @@ const dragIntro=(()=>{
   $('startDragDemo').querySelector('span').textContent=msg(coarse?'dragTap':'dragStart');
   $('dragGotIt').hidden=!step;
   $('dragGotIt').textContent=msg('dragDone');
-  $('skipDragDemo').hidden=step===strokes.length;
+  $('skipDragDemo').hidden=step!==0;
   $('skipDragDemo').title=msg('dragSkip');
   $('skipDragDemo').setAttribute('aria-label',msg('dragSkip'));
   body.classList.add('teaching');
-  welcome.showModal();
+  if(!welcome.open)welcome.showModal();
+  if(step)$('dragGotIt').focus({preventScroll:true});
   if(step===0)window.mapUsage?.once('shown');
   resize.observe(port);resize.observe(welcome);
   placePrompt();
@@ -209,7 +210,7 @@ const dragIntro=(()=>{
  }
  function proceed(){
   window.mapUsage?.engage();
-  closePrompt();
+  endStroke();
   if(nextStep===strokes.length){window.mapUsage?.once('completed');stop()}
   else begin(nextStep);
  }
@@ -219,7 +220,7 @@ const dragIntro=(()=>{
   if(pending)remember();
   const still=motion.matches;
   run={front:st.front,tilt:st.tilt,stamp:null,step,still,dragging:false};
-  body.classList.add('teaching');
+  prompt(step+1);
   caption.querySelector('b').textContent=msg('dragDemo')+' '+(step+1)+'/2';
   caption.querySelector('span').textContent=msg(step?'dragVertical':'dragHorizontal');
   arrow.style.transform=step?'rotate(90deg)':'';
@@ -231,42 +232,36 @@ const dragIntro=(()=>{
   if(still)run.timer=setTimeout(finishStroke,2400);
   invalidate();
  }
- function endStroke(keepView){
+ function endStroke(){
   if(!run)return;
   clearTimeout(run.timer);
-  if(!keepView){st.front=run.front;st.tilt=run.tilt;setMesh()}
+  st.front=run.front;st.tilt=run.tilt;setMesh();
   root.hidden=true;
   run=null;invalidate();
  }
- function finishStroke(){
-  const next=run.step+1;
-  endStroke(false);
-  prompt(next);
- }
- function stop(keepView=false){
+ function finishStroke(){endStroke()}
+ function stop(){
   if(welcome.open&&pending)remember();
   closePrompt();
-  endStroke(keepView);
+  endStroke();
   body.classList.remove('teaching');
  }
  function interrupt(e){
-  if(welcome?.open||(!pending&&!run))return;
+  if(welcome?.open||!pending)return;
   if(pending&&(e.target.closest?.('.language')||e.type==='click'))return;
   if(pending&&$('language').getAttribute('aria-expanded')==='true'&&
     (e.key==='Escape'||(e.type==='pointerdown'&&!e.target.closest?.('button,input,a'))))return;
   if(pending&&e.type==='keydown'&&['Tab','Shift'].includes(e.key))return;
-  if(pending)remember();
-  // On a real grab, pick up the precise view currently under the pointer.
-  stop(e.target===view&&(e.type==='pointerdown'||e.type==='wheel'));
+  remember();
  }
  for(const name of ['pointerdown','keydown','wheel','dragenter','click']){
   window.addEventListener(name,interrupt,{capture:true,passive:true});
  }
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)stop();schedule()});
- motion.addEventListener('change',()=>stop());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)finishStroke();schedule()});
+ motion.addEventListener('change',finishStroke);
  function advance(time){
   if(!run||run.still)return;
-  if(autoplay||mode!==0||st.travel||pendingScene||practice.active||document.querySelector('dialog[open]')){stop();return}
+  if(autoplay||mode!==0||st.travel||pendingScene||practice.active||document.querySelector('dialog[open]:not(#dragWelcome)')){stop();return}
   run.stamp??=time;
   const elapsed=time-run.stamp,total=lead+stroke+release;
   if(elapsed>=total){finishStroke();return}
