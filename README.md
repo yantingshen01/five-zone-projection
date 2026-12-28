@@ -1,10 +1,10 @@
 # Five-Zone Projection
 
+[![A globe opens along the gold meridian facing you. Its two edges roll apart to reveal a world map with both poles in view.](docs/globe-to-map.webp)](https://yantingshen01.github.io/five-zone-projection/?lang=en)
+
 ## [Open the interactive world map ↗](https://yantingshen01.github.io/five-zone-projection/?lang=en)
 
-[![Open Five-Zone Projection. A world map with both poles inside the frame and four gold zone boundaries.](docs/world-preview.jpg)](https://yantingshen01.github.io/five-zone-projection/?lang=en)
-
-Drag to rotate the world. Switch to **Globe** to follow the edges around Earth, or open a 360° photo and explore the whole scene in one frame.
+Drag to rotate the map. Scroll in to roll it into a sphere, then scroll back out to unfold it. The animation shows the fold from outside. In the app, you can look around from inside the sphere.
 
 [Hugging Face app](https://thefan123-five-zone-projection.static.hf.space/index.html?lang=en) · [中文地图](https://yantingshen01.github.io/five-zone-projection/?lang=zh-CN) · [Project overview](docs/overview.md) · [Compare the projections](docs/five-zones.svg)
 
