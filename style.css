@@ -75,6 +75,34 @@ body[data-view="2"] .scale,body[data-view="2"] .readout>span{display:none}
 #view:active{cursor:grabbing}
 #view:focus-visible{outline-offset:-2px}
 .drag-demo{position:absolute;inset:0;pointer-events:none;user-select:none;opacity:0;container-type:inline-size}
+/* Only soften the surrounding controls. The actual map stays at full resolution. */
+:where(header,main>.adjust,main>.discover,main>aside,.view-head,.toolrow){transition:filter .34s ease,opacity .27s ease}
+.teaching :is(header,main>.adjust,main>.discover,main>aside,.view-head){filter:blur(2.2px) brightness(.72)}
+.teaching .toolrow{opacity:0;pointer-events:none}
+#dragWelcome{
+ position:fixed;inset:auto;margin:0;padding:6px 8px 6px 21px;width:max-content;max-width:calc(100vw - 16px);
+ border:1px solid #ffffff32;border-radius:17px;background:#17191df7;color:var(--text);
+ box-shadow:0 5px 19px #0005,0 1px 3px #0004;overflow:visible;
+}
+#dragWelcome[open]{display:flex;align-items:center;gap:16px;animation:welcomeIn .26s ease-out}
+#dragWelcome::backdrop{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+#dragTitle{font-size:1rem;font-weight:550;line-height:1.25;letter-spacing:0;text-align:center}
+#dragWelcome .primary{gap:7px;height:42px;padding:0 18px;border-radius:11px;font-weight:650}
+#dragWelcome .primary .icon{width:15px;height:15px}
+#dragWelcome button:focus-visible{outline-offset:1px}
+#skipDragDemo{margin-left:-10px;color:#c4c7cd}
+#skipDragDemo:hover{background:#ffffff14;color:#fff}
+#skipDragDemo svg{width:17px;height:17px}
+@keyframes welcomeIn{from{transform:translateY(5px);opacity:0}to{opacity:1;transform:none}}
+@media(max-width:540px),(max-height:570px){
+ .teaching :is(header,main>.adjust,main>.discover,main>aside,.view-head){filter:blur(1.75px) brightness(.76)}
+ #dragWelcome{padding:4px 4px 4px 14px;border-radius:14px;max-width:calc(100vw - 24px)}
+ #dragWelcome[open]{gap:10px}
+ #dragTitle{font-size:clamp(12px,3.65vw,14px)}
+ #dragWelcome .primary{height:38px;padding:0 12px;gap:5px;font-size:clamp(12px,3.5vw,14px);border-radius:10px}
+ #skipDragDemo{margin-left:-7px}
+ #dragWelcome .primary .icon{width:12px;height:12px}
+}
 .demo-label{position:absolute;top:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.62em;white-space:nowrap;padding:.55em 1em;font-weight:550;font-size:clamp(12px,2cqw,15px);line-height:1.25;border:1px solid #ffdcab66;border-radius:30px;color:#fff;background:#0a111bec;box-shadow:0 3px 15px #07142642}
 .demo-label b{color:var(--gold);font-weight:650}
 .demo-label b:after{content:"·";margin-left:.62em}

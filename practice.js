@@ -93,13 +93,13 @@ const practice=(()=>{
 // Keep the tutorial in the same frame loop and projection as a real drag.
 // The contact point is a geographic location, not a translation of the canvas.
 const dragIntro=(()=>{
- const key='fivezone.drag-demo.v1';
+ const key='fivezone.drag-demo.v2';
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const touch=matchMedia('(pointer: coarse)');
- let root,tip,caption,arrow,replay,watcher,timeout;
- let pending=false,loaded=false,run=null;
- const strokes=[[32,0],[0,-23],[-23,-18]];
- const lead=480,stroke=1630,release=460;
+ let root,tip,caption,arrow,replay,watcher,timeout,welcome,resize;
+ let pending=false,loaded=false,run=null,nextStep=0;
+ const strokes=[[32,0],[0,-23]];
+ const lead=350,stroke=1850,release=400;
  const mouseIcon=`<svg class="demo-mouse" viewBox="0 0 36 42" aria-hidden="true">
   <path d="M3 3L31 22L18.9 23.6L25.8 36.5L19.1 40L12.4 27.1L4 36Z" fill="#fff" stroke="#11161e" stroke-width="2.6" stroke-linejoin="round"/>
  </svg>`;
@@ -118,12 +118,36 @@ const dragIntro=(()=>{
   port.append(root);
   caption=root.firstElementChild;tip=root.lastElementChild;
   arrow=caption.querySelector('svg');
+  welcome=document.createElement('dialog');
+  welcome.id='dragWelcome';
+  welcome.setAttribute('aria-labelledby','dragTitle');
+  welcome.innerHTML=`<h2 id="dragTitle"></h2>
+    <button id="startDragDemo" class="primary">${icon('play')}<span></span></button>
+    <button id="dragGotIt" class="primary" hidden></button>
+    <button id="skipDragDemo">${icon('close')}</button>`;
+  body.append(welcome);
+  $('startDragDemo').onclick=$('dragGotIt').onclick=proceed;
+  $('skipDragDemo').onclick=()=>stop();
+  welcome.oncancel=e=>{e.preventDefault();stop()};
+  // The browser routes clicks on the inert page to the dialog backdrop.
+  // Only the map is a second target. Never forward this tap to the canvas.
+  welcome.onclick=e=>{
+   if(e.target!==welcome)return;
+   const r=port.getBoundingClientRect();
+   if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)proceed();
+  };
+  resize=new ResizeObserver(placePrompt);
+  window.addEventListener('resize',placePrompt);
+  window.addEventListener('scroll',placePrompt,{passive:true});
   replay=document.createElement('button');
   replay.id='replayDrag';
   $('startPractice').after(replay);
-  replay.onclick=()=>{$('helpSheet').close();begin()};
+  replay.onclick=()=>{$('helpSheet').close();begin(0)};
   try{if(localStorage.getItem(key)==='1')return}catch{}
   pending=true;
+  // A tap can simply dismiss the language picker. A genuine drag or pinch
+  // already demonstrates that the visitor has taken control.
+  view.addEventListener('pointermove',userMoved);
   watcher=new MutationObserver(schedule);
   watcher.observe($('language'),{attributes:true,attributeFilter:['aria-expanded']});
  }
@@ -131,43 +155,101 @@ const dragIntro=(()=>{
   replay.textContent=msg('replayDrag');
   replay.hidden=!photo||!!pendingScene||exporting||mode!==0||!!st.travel||zoom!==1||!!st.tilt||st.wire;
  }
+ function userMoved(){
+  if(start?.moved||pinch?.moved)remember();
+ }
  function remember(){
   pending=false;
+  view.removeEventListener('pointermove',userMoved);
   clearTimeout(timeout);watcher?.disconnect();
   try{localStorage.setItem(key,'1')}catch{}
  }
  function schedule(){
   clearTimeout(timeout);
-  if(!pending||!loaded||document.hidden||(!body.classList.contains('focus')&&$('language').getAttribute('aria-expanded')==='true'))return;
-  timeout=setTimeout(begin,380);
+  if(!pending||!loaded||document.hidden||welcome.open||(!body.classList.contains('focus')&&$('language').getAttribute('aria-expanded')==='true'))return;
+  timeout=setTimeout(()=>{
+   if(available()&&!autoplay&&!practice.active)prompt(0);
+  },600);
  }
- function begin(){
-  if(run||!photo||pendingScene||document.hidden||document.querySelector('dialog[open]')||mode!==0||st.travel||zoom!==1||st.wire||contacts.size)return;
+ function available(){
+  return !run&&photo&&!pendingScene&&!document.hidden&&!document.querySelector('dialog[open]')&&mode===0&&!st.travel&&zoom===1&&!st.wire&&!contacts.size;
+ }
+ function placePrompt(){
+  if(!welcome.open)return;
+  const map=port.getBoundingClientRect(),stage=$('stage').getBoundingClientRect();
+  const w=welcome.offsetWidth,h=welcome.offsetHeight;
+  const x=map.left+(map.width-w)/2;
+  const y=Math.min(map.bottom+14,stage.bottom-h-5,window.innerHeight-h-10);
+  welcome.style.left=Math.round(clamp(x,6,document.documentElement.clientWidth-w-6))+'px';
+  welcome.style.top=Math.round(Math.max(6,y))+'px';
+ }
+ // 0 invites the visitor, 1 and 2 wait for acknowledgement after each axis.
+ function prompt(step){
+  nextStep=step;
+  const coarse=touch.matches;
+  const hint=step===1?'dragNext':'dragFinish';
+  $('dragTitle').textContent=step?msg(hint+(coarse?'Touch':'')):msg('dragIntroTitle');
+  $('startDragDemo').hidden=!!step;
+  $('startDragDemo').querySelector('span').textContent=msg(coarse?'dragTap':'dragStart');
+  $('dragGotIt').hidden=!step;
+  $('dragGotIt').textContent=msg('dragDone');
+  $('skipDragDemo').hidden=step===strokes.length;
+  $('skipDragDemo').title=msg('dragSkip');
+  $('skipDragDemo').setAttribute('aria-label',msg('dragSkip'));
+  body.classList.add('teaching');
+  welcome.showModal();
+  resize.observe(port);resize.observe(welcome);
+  placePrompt();
+ }
+ function closePrompt(){
+  resize.disconnect();
+  if(welcome.open)welcome.close();
+ }
+ function proceed(){
+  closePrompt();
+  if(nextStep===strokes.length)stop();
+  else begin(nextStep);
+ }
+ function begin(step){
+  if(!available()){stop();return}
   if(pending)remember();
   const still=motion.matches;
-  run={front:st.front,tilt:st.tilt,stamp:null,still,dragging:false};
-  caption.querySelector('b').textContent=still?'':msg('dragDemo');
-  caption.querySelector('span').textContent=msg('dragMap');
+  run={front:st.front,tilt:st.tilt,stamp:null,step,still,dragging:false};
+  body.classList.add('teaching');
+  caption.querySelector('b').textContent=msg('dragDemo')+' '+(step+1)+'/2';
+  caption.querySelector('span').textContent=msg(step?'dragVertical':'dragHorizontal');
+  arrow.style.transform=step?'rotate(90deg)':'';
   tip.hidden=still;
   root.classList.toggle('is-touch',touch.matches);
+  root.classList.remove('is-dragging');
+  root.style.opacity=still?1:0;
   root.hidden=false;
-  if(still){
-   root.style.opacity=1;
-   arrow.style.transform='';
-   run.timer=setTimeout(()=>stop(),3000);
-  }
+  if(still)run.timer=setTimeout(finishStroke,2400);
   invalidate();
  }
- function stop(keepView=false){
+ function endStroke(keepView){
   if(!run)return;
   clearTimeout(run.timer);
   if(!keepView){st.front=run.front;st.tilt=run.tilt;setMesh()}
   root.hidden=true;
   run=null;invalidate();
  }
+ function finishStroke(){
+  const next=run.step+1;
+  endStroke(false);
+  prompt(next);
+ }
+ function stop(keepView=false){
+  if(welcome.open&&pending)remember();
+  closePrompt();
+  endStroke(keepView);
+  body.classList.remove('teaching');
+ }
  function interrupt(e){
-  if(!pending&&!run)return;
-  if(pending&&e.target.closest?.('.language'))return;
+  if(welcome?.open||(!pending&&!run))return;
+  if(pending&&(e.target.closest?.('.language')||e.type==='click'))return;
+  if(pending&&$('language').getAttribute('aria-expanded')==='true'&&
+    (e.key==='Escape'||(e.type==='pointerdown'&&!e.target.closest?.('button,input,a'))))return;
   if(pending&&e.type==='keydown'&&['Tab','Shift'].includes(e.key))return;
   if(pending)remember();
   // On a real grab, pick up the precise view currently under the pointer.
@@ -176,27 +258,25 @@ const dragIntro=(()=>{
  for(const name of ['pointerdown','keydown','wheel','dragenter','click']){
   window.addEventListener(name,interrupt,{capture:true,passive:true});
  }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();schedule()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)stop();schedule()});
  motion.addEventListener('change',()=>stop());
  function advance(time){
   if(!run||run.still)return;
   if(autoplay||mode!==0||st.travel||pendingScene||practice.active||document.querySelector('dialog[open]')){stop();return}
   run.stamp??=time;
-  const elapsed=time-run.stamp,total=lead+strokes.length*stroke+release;
-  if(elapsed>=total){stop();return}
+  const elapsed=time-run.stamp,total=lead+stroke+release;
+  if(elapsed>=total){finishStroke();return}
   invalidate();
   root.style.opacity=clamp(Math.min(elapsed,total-elapsed)/200,0,1);
-  const phase=clamp((elapsed-lead)/stroke,0,strokes.length);
-  const step=Math.min(strokes.length-1,Math.floor(phase)),t=phase-step;
+  const t=clamp((elapsed-lead)/stroke,0,1);
   // Two smooth lobes with zero speed at both ends. Finish at the exact
   // camera orientation we started with, even when frames are skipped.
   const wave=t===1?0:Math.sin(2*Math.PI*t)*Math.sin(Math.PI*t)*3*Math.sqrt(3)/4;
-  const [lon,lat]=strokes[step];
+  const [lon,lat]=strokes[run.step];
   st.front=turn(run.front+lon*wave);
   st.tilt=run.tilt+lat*wave;
-  run.dragging=phase>0&&phase<strokes.length;
+  run.dragging=t>0&&t<1;
   root.classList.toggle('is-dragging',run.dragging);
-  arrow.style.transform='rotate('+[0,90,135][step]+'deg)';
  }
  function position(){
   if(!run||run.still)return;
