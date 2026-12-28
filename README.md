@@ -1,21 +1,12 @@
----
-title: Five-Zone Projection
-short_description: Explore a world map and 360° photos in five zones
-emoji: 🌏
-colorFrom: gray
-colorTo: yellow
-sdk: static
-app_file: index.html
-pinned: false
----
-
 # Five-Zone Projection
 
-[Open the interactive viewer on Hugging Face](https://huggingface.co/spaces/thefan123/five-zone-projection) · [Source on GitHub](https://github.com/yantingshen01/five-zone-projection) · [Project overview](docs/overview.md)
+## [Open the interactive world map ↗](https://yantingshen01.github.io/five-zone-projection/?lang=en)
 
-Explore a complete 360° panorama in a single frame. The horizon, the point directly overhead and the ground beneath your feet stay on the same sheet. Drag the map to see how the same meridian can appear on both edges, then switch to the globe to follow it around Earth.
+[![Open Five-Zone Projection. A world map with both poles inside the frame and four gold zone boundaries.](docs/world-preview.jpg)](https://yantingshen01.github.io/five-zone-projection/?lang=en)
 
-![The globe, rounded sheet and rectangular sheet with four gold zone boundaries](docs/five-zones.svg)
+Drag to rotate the world. Switch to **Globe** to follow the edges around Earth, or open a 360° photo and explore the whole scene in one frame.
+
+[Hugging Face app](https://thefan123-five-zone-projection.static.hf.space/index.html?lang=en) · [中文地图](https://yantingshen01.github.io/five-zone-projection/?lang=zh-CN) · [Project overview](docs/overview.md) · [Compare the projections](docs/five-zones.svg)
 
 ## Technical note
 

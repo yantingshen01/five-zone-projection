@@ -257,5 +257,5 @@ let uiLang='en';
    e.stopImmediatePropagation();
   }else if(opened()&&!['Tab','Shift','Enter',' '].includes(e.key))collapse();
  },true);
- if(!languages.includes(saved))showLanguages();
+ if(!languages.includes(saved)&&!languages.includes(initial))showLanguages();
 })();
