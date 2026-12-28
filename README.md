@@ -1,18 +1,18 @@
+<p id="from-five-zones-to-a-rectangle"><a href="https://yantingshen01.github.io/five-zone-projection/?lang=en"><img src="docs/five-zones-to-rectangle.webp" alt="The globe separates into five zones. They unfold, fit together as a rectangle, then narrow at the poles and roll back into a globe."></a></p>
+
+<p id="round-map"><a href="https://yantingshen01.github.io/five-zone-projection/?lang=en"><img src="docs/globe-to-map.webp" alt="A globe opens along the gold meridian facing you and unfolds into a rounded world map."></a></p>
+
 # Five-Zone Projection
 
-[![A globe opens along the gold meridian facing you. Its two edges roll apart to reveal a world map with both poles in view.](docs/globe-to-map.webp)](https://yantingshen01.github.io/five-zone-projection/?lang=en)
+**See both poles and all five continents at once.**
+
+We designed this projection to minimize distortion across the continents and polar regions. It shows both poles, which [traditional Mercator maps](https://pro.arcgis.com/en/pro-app/3.4/help/mapping/properties/mercator.htm) leave out.
 
 ## [Open the interactive world map ↗](https://yantingshen01.github.io/five-zone-projection/?lang=en)
 
-Drag to rotate the map. Scroll in to roll it into a sphere, then scroll back out to unfold it. The animation shows the fold from outside. In the app, you can look around from inside the sphere.
+Drag to rotate the map. Scroll in to roll it into a globe, then scroll back out to unfold it. Choose **Rectangle** to see how the five zones fit together in a 16∶9 frame.
 
 [Hugging Face app](https://thefan123-five-zone-projection.static.hf.space/index.html?lang=en) · [中文地图](https://yantingshen01.github.io/five-zone-projection/?lang=zh-CN) · [Project overview](docs/overview.md) · [Compare the projections](docs/five-zones.svg)
-
-## From five zones to a rectangle
-
-[![The globe separates at 45° and 67.5° north and south. The five pieces flatten, then the polar caps slide into two oval openings to complete a rectangular map.](docs/five-zones-to-rectangle.webp)](https://yantingshen01.github.io/five-zone-projection/?lang=en)
-
-The gold lines mark the four shared boundaries. The animation pulls the zones apart so you can see how they fit. To explore the finished 16∶9 map, [open the viewer](https://yantingshen01.github.io/five-zone-projection/?lang=en) and choose **Rectangle**.
 
 ## Technical note
 
