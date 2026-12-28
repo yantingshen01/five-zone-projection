@@ -1,5 +1,7 @@
 <p id="from-five-zones-to-a-rectangle"><a href="https://yantingshen01.github.io/five-zone-projection/?lang=en"><img src="docs/five-zones-to-rectangle.webp" alt="The globe separates into five zones. They unfold, fit together as a rectangle, then narrow at the poles and roll back into a globe."></a></p>
 
+[Watch the globe unfold into five zones (4.8-second WebM)](https://yantingshen01.github.io/five-zone-projection/docs/five-zones-to-rectangle.webm)
+
 <p id="round-map"><a href="https://yantingshen01.github.io/five-zone-projection/?lang=en"><img src="docs/globe-to-map.webp" alt="A globe opens along the gold meridian facing you and unfolds into a rounded world map."></a></p>
 
 # Five-Zone Projection
