@@ -127,8 +127,9 @@ const dragIntro=(()=>{
     <button id="skipDragDemo">${icon('close')}</button>`;
   body.append(welcome);
   $('startDragDemo').onclick=$('dragGotIt').onclick=proceed;
-  $('skipDragDemo').onclick=()=>stop();
-  welcome.oncancel=e=>{e.preventDefault();stop()};
+  function skip(){window.mapUsage?.engage();window.mapUsage?.once('skipped');stop()}
+  $('skipDragDemo').onclick=skip;
+  welcome.oncancel=e=>{e.preventDefault();skip()};
   // The browser routes clicks on the inert page to the dialog backdrop.
   // Only the map is a second target. Never forward this tap to the canvas.
   welcome.onclick=e=>{
@@ -198,6 +199,7 @@ const dragIntro=(()=>{
   $('skipDragDemo').setAttribute('aria-label',msg('dragSkip'));
   body.classList.add('teaching');
   welcome.showModal();
+  if(step===0)window.mapUsage?.once('shown');
   resize.observe(port);resize.observe(welcome);
   placePrompt();
  }
@@ -206,12 +208,14 @@ const dragIntro=(()=>{
   if(welcome.open)welcome.close();
  }
  function proceed(){
+  window.mapUsage?.engage();
   closePrompt();
-  if(nextStep===strokes.length)stop();
+  if(nextStep===strokes.length){window.mapUsage?.once('completed');stop()}
   else begin(nextStep);
  }
  function begin(step){
   if(!available()){stop();return}
+  if(step===0)window.mapUsage?.once('started');
   if(pending)remember();
   const still=motion.matches;
   run={front:st.front,tilt:st.tilt,stamp:null,step,still,dragging:false};

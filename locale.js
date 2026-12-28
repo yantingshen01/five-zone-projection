@@ -155,6 +155,8 @@ let uiLang='en';
   ["Share or save","分享或存储","共有・保存","Compartir o guardar"],
   ["You can also press and hold the preview to save it to Photos.","也可以长按预览图，存入相册。","プレビューを長押しして写真に保存することもできます。","También puedes mantener pulsada la vista previa para guardarla en Fotos."],
   ["Language","语言","言語","Idioma"],
+  ["Share anonymous usage counts","允许匿名使用统计","匿名の利用統計を共有","Compartir estadísticas anónimas"],
+  ["Counts visits, controls, languages and time viewing public scenes in Five zones. For personal photos, only whether an import succeeded is counted. This browser remembers last-use dates. No photos, filenames or searches are sent.","统计访问、操作、语言和公开场景在五区展开中的显示时长。私人照片只统计是否成功导入。本机记住各项最近使用日期。统计不上传照片、文件名或搜索词。","訪問、操作、言語、公開シーンの五区投影での表示時間を集計します。個人の写真については読み込みが成功したかどうかだけを集計します。端末に最終利用日を保存します。写真、ファイル名、検索語は送信しません。","Se cuentan visitas, controles, idiomas y tiempo de visualización de escenas públicas en Cinco zonas. Para fotos personales solo se cuenta si la importación tuvo éxito. El navegador recuerda las fechas de último uso. No se envían fotos, nombres de archivo ni búsquedas."],
   ["Close languages","关闭语言选择","言語選択を閉じる","Cerrar idiomas"]
  ];
  const languages=['en','zh-CN','ja','es'],codes=['EN','中','JA','ES'];

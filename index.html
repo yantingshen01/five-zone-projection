@@ -21,6 +21,7 @@
 <script defer src="panorama-search.js"></script>
 <script defer src="online.js"></script>
 <script defer src="practice.js"></script>
+<script defer src="usage.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body data-view="0">
@@ -209,6 +210,10 @@
  <div class="title"><h2 id="settingsTitle">More options</h2><button class="close" data-icon="close" aria-label="Close settings"></button></div>
  <button id="change" data-icon="import">Import a panorama</button>
  <button id="help" data-icon="help">Quick start and image credits</button>
+ <div class="usage-choice">
+  <label><input type="checkbox" id="usageSwitch"> <span>Share anonymous usage counts</span></label>
+  <p>Counts visits, controls, languages and time viewing public scenes in Five zones. For personal photos, only whether an import succeeded is counted. This browser remembers last-use dates. No photos, filenames or searches are sent.</p>
+ </div>
 </dialog>
 <dialog id="helpSheet" aria-labelledby="helpTitle">
  <div class="title"><h2 id="helpTitle">Quick start</h2><button class="close" data-icon="close" aria-label="Close quick start" autofocus></button></div>
