@@ -8,7 +8,7 @@
 
 **See both poles and all five continents at once.**
 
-We designed this projection to minimize distortion across the continents and polar regions. It shows both poles, which [traditional Mercator maps](https://pro.arcgis.com/en/pro-app/3.4/help/mapping/properties/mercator.htm) leave out.
+It shows both poles, which [traditional Mercator maps](https://pro.arcgis.com/en/pro-app/3.4/help/mapping/properties/mercator.htm) leave out.
 
 ## [Open the interactive world map ↗](https://yantingshen01.github.io/five-zone-projection/?lang=en)
 
