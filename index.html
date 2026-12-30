@@ -69,7 +69,6 @@
    <div class="view-head">
     <div class="now">
      <button id="sceneDetails" aria-haspopup="dialog" aria-controls="detailsSheet" title="View scene details and source" disabled><span id="name" aria-live="polite">World map</span></button>
-     <button id="favorite" data-icon="heart" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"></button>
     </div>
     <div id="ruler"><div class="scale"><i></i></div><output id="bearing" aria-live="off"></output></div>
     <div class="view-actions">
@@ -91,8 +90,9 @@
    </div>
    <div class="toolrow">
     <div class="actions">
-     <button id="play" data-icon="play" aria-label="Auto-rotate" title="Auto-rotate (Space)"></button>
-     <button id="reset" data-icon="reset" aria-label="Reset view" title="Reset view (R)"><span>Reset</span></button>
+     <button id="explorePhotos" class="discover-action" data-icon="photos" aria-haspopup="dialog" aria-controls="online"><span>More photos</span></button>
+     <button id="shufflePhoto" class="discover-action" data-icon="shuffle" hidden><span>Random photo</span></button>
+     <button id="favorite" data-icon="star" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"></button>
      <span class="line"></span>
      <button id="less" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
      <button id="more" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
@@ -113,7 +113,7 @@
   <img id="cover" alt="">
   <div class="discover-heading">
    <h2><span data-icon="cloud"></span>Online gallery</h2>
-   <a class="provider" href="https://polyhaven.com/hdris" rel="noopener noreferrer" target="_blank" title="Visit the free Poly Haven gallery">Poly Haven<span data-icon="external"></span></a>
+   <button class="provider" type="button" title="Open the Poly Haven gallery">Poly Haven</button>
   </div>
   <p id="totalOnline"></p>
   <button id="browse" data-icon="photos" aria-haspopup="dialog">Browse gallery</button>
@@ -174,10 +174,11 @@
  <div class="online-head">
   <div class="title">
    <span data-icon="cloud"></span><h2 id="onlineTitle">Online gallery</h2>
-   <a class="provider" href="https://polyhaven.com/hdris" rel="noopener noreferrer" target="_blank" title="Open the Poly Haven gallery">Poly Haven<span data-icon="external"></span></a>
+   <button type="button" id="libraryHome" class="provider" title="Open the Poly Haven gallery">Poly Haven</button>
    <a class="license" href="https://polyhaven.com/license" rel="noopener noreferrer" target="_blank" title="View the asset license">CC0</a>
    <button class="close" data-icon="close" aria-label="Close online gallery" autofocus></button>
   </div>
+  <div id="photoDrop"><span data-icon="import"></span><span>Drop a panorama or a Poly Haven image here</span></div>
   <form id="onlineForm" role="search">
    <label class="search" data-icon="search"><input id="onlineSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Search “sunset” or paste a Poly Haven link" aria-label="Search panoramas or paste a Poly Haven link"></label>
    <button type="submit" class="primary" hidden id="applyLink">Load</button>
@@ -212,7 +213,7 @@
  <button id="help" data-icon="help">Quick start and image credits</button>
  <div class="usage-choice">
   <label><input type="checkbox" id="usageSwitch"> <span>Share anonymous usage counts</span></label>
-  <p>Counts visits, controls, languages and viewing time for public scenes in Five zones. The network gives an approximate country, state or region, and city. Analytics stores no IP addresses. For private photos we count only whether an import succeeded. Last-use dates stay in this browser. No photos, filenames or searches are sent.</p>
+  <p>Counts visits, controls, languages and public scene activity. Viewing time and interactions help rank public photos. The network gives an approximate country, state or region, and city. Analytics stores no IP addresses. For private photos we count only whether an import succeeded. Last-use dates stay in this browser. No photos, filenames or searches are sent.</p>
  </div>
 </dialog>
 <dialog id="helpSheet" aria-labelledby="helpTitle">
@@ -240,11 +241,11 @@
  <details><summary>What do the grid and zone lines show?</summary>
   <p>Gold lines divide the image into five zones. The white graticule rotates with the sphere. Turn on Grid only to study the projection, then turn it off to bring back the image.</p>
   <p>When a meridian meets the seam at the back, both edges light up. On the sphere, these two edges form a single meridian.</p>
-  <p>Horizontal drags snap to the horizon. Drag farther up or down to tilt. Reset restores the viewing angle. Restore defaults resets all settings for the current mode.</p>
+  <p>The horizon snaps more gently as you zoom in. Press R to reset the view. Restore defaults resets all settings for the current mode.</p>
  </details>
  <details><summary>How do I find, save or import a panorama?</summary>
-  <p>Search the online gallery by keyword or title. You can also copy a link from <a href="https://polyhaven.com/hdris" target="_blank" rel="noopener noreferrer">Poly Haven</a>, paste it into the search box and select Load. On a computer, drag or paste the link directly onto the image.</p>
-  <p>Select the heart to add a favorite. Select the scene name to view the source or copy its link. Your browser remembers favorites and links to the last 12 online photos. Some images need a connection to reopen.</p>
+  <p>Choose More photos on the map, then select a panorama. You can drag a thumbnail to the top of the gallery or drop a Poly Haven image link onto the viewer. Random photo opens another scene.</p>
+  <p>Select the star to save a favorite. Select the scene name to view the source or copy its link. Your browser remembers favorites and links to the last 12 online photos. Some images need a connection to reopen.</p>
   <p>Choose, drop or paste a 2:1 panorama, such as 4096 × 2048 pixels. Imported photos stay on this device. Only the last one is kept until you refresh the page. In the single-file edition, use the built-in collection offline.</p>
  </details>
  <details><summary>How do I export a sharper image?</summary>

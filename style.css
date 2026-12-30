@@ -201,7 +201,8 @@ aside{grid-area:scenes;min-width:0;padding:0 var(--pad) clamp(15px,2.2vh,25px);h
 #all{font-size:.87rem;gap:7px}
 .gallery{display:grid;gap:14px}
 #strip{display:flex;flex:1;min-height:0;gap:clamp(10px,1vw,18px);margin-right:calc(-1 * var(--pad))}
-#sceneRail{display:flex;position:relative;flex:1;min-width:0;gap:inherit;padding-right:var(--pad);overflow:auto hidden;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;touch-action:pan-x pan-y}
+#sceneRail{overflow-anchor:none;display:flex;position:relative;flex:1;min-width:0;gap:inherit;padding-right:var(--pad);overflow:auto hidden;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;touch-action:pan-x pan-y}
+#sceneRail.organizing{scroll-snap-type:none}
 #sceneRail::-webkit-scrollbar{display:none}
 .gallery button{position:relative;background:#2c2d30;isolation:isolate;border-radius:11px;overflow:hidden;display:block;text-align:left;min-width:0;align-self:start;color:#f7f9fb}
 #strip button{width:var(--tile);height:100%;flex:none;scroll-snap-align:start}
@@ -904,3 +905,44 @@ body.focus[data-view="3"] #port{width:min(100vw,100dvh);border-radius:0}
 .usage-choice label{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:1rem}
 .usage-choice input{margin:0;width:18px;height:18px;accent-color:var(--gold);flex-shrink:0}
 .usage-choice p{margin:.5rem 0 .25rem;color:#bac4d2;font-size:.9rem;line-height:1.6}
+
+/* Photo controls and the in-viewer gallery. */
+.actions .discover-action{background:var(--gold);color:#21170a;padding-inline:15px;gap:8px;font-size:.9rem;font-weight:650;white-space:nowrap}
+.actions .discover-action:hover{background:#ffda9e}
+.actions #favorite{height:36px;min-height:36px;min-width:38px;width:38px;color:#e5e5e8}
+.actions #favorite .icon{width:21px;height:21px}
+.actions #favorite[aria-pressed=true]{color:var(--gold);background:#ffca731e}
+.actions .line{margin-inline:2px}
+.toolrow .actions .discover-action .icon{width:17px;height:17px;stroke-width:2}
+button.provider{padding:0;border:none;background:transparent;color:inherit}
+#online .provider{padding-inline:5px;min-width:0}
+#online.expanded{width:min(98vw,1620px);height:96dvh;max-height:96dvh;max-width:98vw}
+#online.expanded #libraryHome{color:var(--gold);background:#ffcc7a16;border-radius:6px}
+#online{scroll-padding-top:220px}
+#photoDrop{display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:6px 10px;margin:0 0 10px;border-radius:10px;border:1px dashed #76684f;background:#ffcc7a08;color:#f1d39f;font-weight:500;font-size:.88rem;text-align:center;transition:background-color .15s,border-color .15s}
+#photoDrop .icon{width:17px;height:17px;flex:none}
+#photoDrop.accepting{border-color:var(--gold);background:#ffcc7a30;color:#ffe2ae}
+#onlineResults [data-slug],#onlineResults img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#onlineResults [data-slug]{cursor:grab}
+#onlineResults [data-slug]:active{cursor:grabbing}
+#online .photo-ghost{position:fixed;top:0;left:0;pointer-events:none;z-index:10;width:94px;height:53px;border-radius:8px;border:1px solid var(--gold);box-shadow:0 4px 22px #0007;object-fit:cover}
+#dropCue{z-index:15;inset:10px 10px auto;min-height:90px;gap:4px;padding:12px;font-size:1rem;text-align:center}
+#dropCue .icon{width:22px;height:22px}
+@media(min-width:1280px){#online.expanded #onlineResults{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container (max-width:780px){.toolrow .guide{display:none}}
+@container (max-width:536px){
+ .toolrow .actions .discover-action{font-size:.835rem;padding-inline:12px;gap:6px}
+ .toolrow .actions{left:50%!important;transform:translateX(-50%)!important}
+ .toolrow .readout{display:none!important}
+}
+@container (max-width:372px){
+ .toolrow .actions .discover-action .icon{display:none}
+ .toolrow .actions .discover-action{padding-inline:9px;font-size:.8rem}
+ .toolrow .actions button,.toolrow .actions #favorite{min-width:33px}
+ .toolrow .actions .line{display:none}
+}
+@media(max-width:580px){
+ #online .online-head #libraryHome{font-size:.8rem;margin-left:0;padding-inline:3px}
+ #photoDrop{font-size:.79rem;min-height:36px;line-height:1.3;gap:5px;margin-bottom:8px}
+}
+@media(max-height:500px){#photoDrop:not(.accepting){display:none}#photoDrop.accepting{position:absolute;inset:0;z-index:4;background:#322c23}}

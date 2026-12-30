@@ -60,7 +60,7 @@ const {msg,categoryLabel,sceneLabel,sceneAliases}=(()=>{
   night: ["Night", "夜景", "夜景", "Noche"],
   sky: ["Sky", "天空", "空", "Cielo"],
   favorites: ["Favorites", "收藏", "お気に入り", "Favoritos"],
-  noFavorites: ["Use the heart next to a scene name to save it here.", "点场景名称旁的爱心，即可收藏。", "シーン名の横のハートでお気に入りに追加できます。", "Pulsa el corazón junto al nombre de una escena para guardarla aquí."],
+  noFavorites: ["Select the star to save a photo here.", "点照片下方的星标，即可收藏。", "星マークでお気に入りに追加できます。", "Pulsa la estrella para guardarla aquí."],
   noScene: ["No scenes found. Try a different name or category.", "没有找到这个场景，请换个名称或分类。", "シーンが見つかりません。別の名前やカテゴリをお試しください。", "No hay escenas. Prueba con otro nombre o categoría."],
   removeFavorite: ["Remove from favorites", "取消收藏", "お気に入りから削除", "Quitar de favoritos"],
   addFavorite: ["Add to favorites", "收藏场景", "お気に入りに追加", "Añadir a favoritos"],

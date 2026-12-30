@@ -73,6 +73,8 @@ const library = (() => {
    let match;
    if(['www.polyhaven.com','polyhaven.com'].includes(url.hostname))
     match=url.pathname.match(/^\/(?:[a-z]{2}(?:-[a-z]{2,4})?\/)?a\/([a-z0-9_-]+)\/?$/i);
+   if(['cdn.polyhaven.com','cdn.polyhaven.org'].includes(url.hostname))
+    match=decodeURIComponent(url.pathname).match(/^\/asset_img\/(?:primary|thumbs|renders)\/([a-z0-9_-]+)\.(?:png|jpe?g|webp|avif)$/i);
    if(url.hostname==='dl.polyhaven.org')
     match=decodeURIComponent(url.pathname).match(/^\/file\/ph-assets\/HDRIs\/extra\/Tonemapped JPG\/([a-z0-9_-]+)\.jpg$/i);
    if(match&&valid(match[1].toLowerCase()))return match[1].toLowerCase();
@@ -192,6 +194,7 @@ const library = (() => {
    position={top:$('online').scrollTop,slug};
    $('online').close();
   }
+  if(mode!==0)switchMode(0);
   select(register(slug));
  }
  function openLink(text){
@@ -215,6 +218,7 @@ const library = (() => {
    });
    markFavorite(b.nextElementSibling,key);
    b.onclick=()=>choose(key);
+   b.draggable=true;
    b.querySelector('img').onerror=()=>{
     if(!b.isConnected)return;
     b.classList.add('unavailable');$('networkNotice').hidden=false;
@@ -235,12 +239,14 @@ const library = (() => {
   link=looksLikeURL?parseLink(text):undefined;
   $('applyLink').hidden=!link;
   matches=looksLikeURL?(link?[link]:[]):search(text,theme==='内置'?'全部':theme);
+  if(!text&&theme==='全部')matches=orderedGallery(matches);
   if((offline()||theme==='内置')&&!looksLikeURL)matches=matches.filter(available);
   each('#themes button',b=>{
    b.setAttribute('aria-pressed',b.dataset.theme===theme&&!looksLikeURL);
   });
   resultLabels(looksLikeURL);
   $('networkNotice').hidden=true;
+  if(thumbnailObserver)each('#onlineResults img[data-src]',im=>thumbnailObserver.unobserve(im));
   $('onlineResults').replaceChildren();
   count=0;
   $('online').scrollTop=0;
@@ -288,11 +294,17 @@ const library = (() => {
   $('moreScenes').textContent=msg('loadMore',{count:count.toLocaleString(uiLang)});
  }
  function init(){
-  $('cover').src=fileURL('online/full/kiara_8_sunset.jpg');
+  $('cover').fetchPriority='low';$('cover').src=fileURL('online/thumbs/kiara_8_sunset.jpg');
   window.addEventListener('online',connectionChanged);
   window.addEventListener('offline',connectionChanged);
   connectionChanged();
   on('browse',()=>open());
+  document.querySelector('.discover .provider').onclick=()=>open('');
+  $('libraryHome').onclick=()=>{
+   $('online').classList.toggle('expanded');
+   $('libraryHome').setAttribute('aria-pressed',$('online').classList.contains('expanded'));
+   $('onlineSearch').value='';theme='全部';filter();
+  };
   $('online').addEventListener('scroll',()=>{
    if($('online').open)position={top:$('online').scrollTop};
   },{passive:true});
@@ -333,11 +345,11 @@ const library = (() => {
   });
   // Read only the clipboard event the user initiated. Never upload a local photo.
   document.addEventListener('paste',e=>{
-   if(practice.active||document.querySelector('dialog[open]')||e.target.closest?.('input,textarea,[contenteditable]'))return;
+   if(practice.active||document.querySelector('dialog[open]:not(#online)')||e.target.closest?.('input,textarea,[contenteditable]'))return;
    if(openLink(e.clipboardData?.getData('text/plain')?.trim())){e.preventDefault();return}
    const file=e.clipboardData?.files?.[0];
-   if(file?.type.startsWith('image/')){e.preventDefault();select('local',file)}
+   if(file?.type.startsWith('image/')){e.preventDefault();if($('online').open)$('online').close();select('local',file)}
   });
  }
- return {restore,restoreFavorite,refreshFavorites,refreshLanguage,entryScene,addToScenes,remember,load,init,available,open,openLink,search,asId,sourceName};
+ return {register,choose,restore,restoreFavorite,refreshFavorites,refreshLanguage,entryScene,addToScenes,remember,load,init,available,open,openLink,search,asId,sourceName};
 })();

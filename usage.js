@@ -69,7 +69,15 @@ window.mapUsage=(()=>{
   used.add(id);plan();
  }
  function engage(){event('active',true)}
- function action(id){engage();event('clicked',true);event('click.'+id)}
+ const interactions=new Set(['drag','pinch','wheel','doubleTap','less','more','soft','middle','box','shape','zones','grid','guides','save','mode0','mode1','mode2','focus','hd']);
+ function action(id){
+  engage();event('clicked',true);event('click.'+id);
+  if(interactions.has(id)&&sceneKey&&sceneKey!=='world'&&clock!==null)event('interact.'+sceneKey);
+ }
+ function star(id){
+  const key=catalogue[id]?.source;
+  if(key&&key!=='world'&&known.has(key))event('interact.'+key);
+ }
  function flush(){
   clearTimeout(timer);timer=0;
   if(!active||!auth||running||!pending.size)return;
@@ -110,7 +118,7 @@ window.mapUsage=(()=>{
   if(id)return 'sceneTile';
   if(slug)return 'onlineTile';
   if(el.classList.contains('license'))return 'license';
-  if(el.matches('a[href^="https://polyhaven.com/hdris"]'))return 'provider';
+  if(el.matches('.provider,a[href^="https://polyhaven.com/hdris"]'))return 'provider';
   return el.id;
  }
  // Only aggregate time when the image is actually visible in the projection.
@@ -190,7 +198,7 @@ window.mapUsage=(()=>{
   window.addEventListener('pageshow',()=>{leaving=false;refresh()});
   begin();
  }
- const controlSet=new Set(["drag","pinch","wheel","doubleTap","play","reset","less","more","focus","return","mode0","mode3","mode1","mode2","up","flat","down","reverse","center","enter","soft","middle","box","shape","guides","zones","grid","names","wire","defaults","language","languageClose","lang_en","lang_zh-CN","lang_ja","lang_es","info","startDragDemo","dragGotIt","skipDragDemo","replayDrag","startPractice","showMove","endPractice","options","help","close_helpSheet","close_settings","sceneDetails","favorite","bookmark","sceneTile","prev","next","all","albumOnline","searchOnline","close_album","close_detailsSheet","openSource","copySource","cat0","cat1","cat2","cat3","cat4","browse","tryOnline","onlineTile","applyLink","resetSearch","moreScenes","retryThumbs","provider","license","theme0","theme1","theme2","theme3","theme4","theme5","theme6","theme7","close_online","import","change","save","exportHD","download","share","close_result","hd","cancelLoad","retry","another","original","dismissError","skipHD","startHD","close_confirmHD"]);
- return {init,action,engage,scene,refresh,once:key=>event(key,true),exported:()=>event('exported'),
+ const controlSet=new Set(["drag","pinch","wheel","doubleTap","play","reset","less","more","focus","return","mode0","mode3","mode1","mode2","up","flat","down","reverse","center","enter","soft","middle","box","shape","guides","zones","grid","names","wire","defaults","language","languageClose","lang_en","lang_zh-CN","lang_ja","lang_es","info","startDragDemo","dragGotIt","skipDragDemo","replayDrag","startPractice","showMove","endPractice","options","help","close_helpSheet","close_settings","explorePhotos","shufflePhoto","libraryHome","sceneDetails","favorite","bookmark","sceneTile","prev","next","all","albumOnline","searchOnline","close_album","close_detailsSheet","openSource","copySource","cat0","cat1","cat2","cat3","cat4","browse","tryOnline","onlineTile","applyLink","resetSearch","moreScenes","retryThumbs","provider","license","theme0","theme1","theme2","theme3","theme4","theme5","theme6","theme7","close_online","import","change","save","exportHD","download","share","close_result","hd","cancelLoad","retry","another","original","dismissError","skipHD","startHD","close_confirmHD"]);
+ return {init,action,engage,scene,refresh,star,once:key=>event(key,true),exported:()=>event('exported'),
   wheel(){const now=performance.now();if(now-lastWheel>320)action('wheel');lastWheel=now}};
 })();
