@@ -10,7 +10,7 @@ function draw(e) {
   const svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 350" width="1260" height="350" role="img" aria-labelledby="title desc">',
     '<title id="title">Five-Zone Projection</title>',
-    '<desc id="desc">Four parallels at latitudes ±45° and ±67.5° on the source sphere and the corresponding level views at shape 0% and 100%.</desc>',
+    '<desc id="desc">Four parallels at latitudes ±45° and ±67.5° on the source sphere and the corresponding level views in the 16∶9 round and rectangular layouts.</desc>',
     '<rect width="1260" height="350" rx="14" fill="#0c151f"/>',
     '<g font-family="Arial, sans-serif" text-anchor="middle" font-size="21" fill="#e9f5ff" stroke-linejoin="round" stroke-linecap="round">'
   ];
@@ -46,7 +46,7 @@ function draw(e) {
   curve(strip(-90,90),thin,1.2,'none',1,true);
   label(cx,321,'Globe');
 
-  for(const [shape,center,name] of [[0,550,'Rounded · 0%'],[100,1002,'Rectangle · 100%']]){
+  for(const [shape,center,name] of [[0,550,'Round · 16∶9'],[100,1002,'Rectangle · 16∶9']]){
     const g=e.projection({shape,tilt:0});
     const map=(lon,lat)=>{
       const [u,v]=e.project(lon,lat,g);
@@ -71,4 +71,4 @@ function draw(e) {
 
 module.exports = draw;
 if (require.main === module)
-  fs.writeFileSync(path.join(__dirname,'five-zones.svg'),draw(readEngine()));
+  fs.writeFileSync(path.join(__dirname,'five-zones-v2.svg'),draw(readEngine()));

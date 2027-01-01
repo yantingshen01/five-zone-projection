@@ -12,9 +12,9 @@ It shows both poles, which [traditional Mercator maps](https://pro.arcgis.com/en
 
 ## [Open the interactive world map ↗](https://yantingshen01.github.io/five-zone-projection/?lang=en)
 
-Drag to rotate the map. Scroll in to roll it into a globe, then scroll back out to unfold it. Choose **Rectangle** to see how the five zones fit together in a 16∶9 frame.
+Drag to rotate the view. Scroll in to move inside the panorama, then scroll back out to unfold it. Choose **Round** or **Rectangle** to see the same five zones in a 16∶9 frame.
 
-[Hugging Face app](https://thefan123-five-zone-projection.static.hf.space/index.html?lang=en) · [中文地图](https://yantingshen01.github.io/five-zone-projection/?lang=zh-CN) · [Project overview](docs/overview.md) · [Compare the projections](docs/five-zones.svg)
+[Hugging Face app](https://thefan123-five-zone-projection.static.hf.space/index.html?lang=en) · [中文地图](https://yantingshen01.github.io/five-zone-projection/?lang=zh-CN) · [Project overview](docs/overview.md) · [Original projection diagram](docs/five-zones.svg)
 
 ## 360° photography
 
@@ -47,7 +47,13 @@ Follow the glass roof as the view swings from one arcade to the next. You can se
 
 ![The original equirectangular photograph of the market, with the glass roof stretched across the upper edge.](full/market.jpg)
 
-## Technical note
+## Technical notes
+
+**Current 16∶9 projection** · [Method and implementation](docs/method-v2.md) · [现行投影方法与实现](docs/method-v2.zh-CN.md)
+
+### Original technical note (archived)
+
+The original note explains the five zones and documents the first numerical implementation. Its 181 × 181 grid per quadrant, continuous shape interpolation and measured errors apply to that version only. The animations above illustrate the original design.
 
 <a href="docs/Five-Zone-Projection-Technical-Note.pdf"><img src="docs/Five-Zone-Projection-Cover.png" width="240" alt="Five-Zone Projection technical note. A world map centered at 150° E shows both poles and four gold zone boundaries."></a>
 
@@ -58,9 +64,9 @@ Follow the glass roof as the view swings from one arcade to the next. You can se
 ## Try it
 
 1. Start with **World map**. Drag horizontally or vertically to rotate. Turn on **Grid only** to see the four gold boundaries and the white graticule.
-2. Move **Shape** from **Round** through **Blend** to **Rectangle**. Double-click any point to look around from that direction. Double-click again to unfold the sphere. Pinch or scroll to zoom.
-3. Pick a panorama from **My scenes**, browse the **Online gallery** or paste a [Poly Haven](https://polyhaven.com/hdris) asset link into its search field. You can also import a full 2∶1 equirectangular image, such as 4096 × 2048 pixels.
-4. Select **Export** to preview and download. The five-zone view produces a transparent PNG. The other views produce JPEGs. The long edge is 3840 pixels.
+2. Choose **Round** or **Rectangle**. Double-click or double-tap a point to look around from that direction. Repeat the gesture to unfold the sphere. Pinch or scroll to zoom.
+3. Pick a panorama from **My scenes** or click the **Online gallery** card. In the gallery, you can also paste a [Poly Haven](https://polyhaven.com/hdris) asset link into the field at the top. To use your own image, import a full 2∶1 equirectangular panorama, such as 4096 × 2048 pixels.
+4. Select **Export** to preview and download. The five-zone view produces a PNG with transparent corners for Round and a filled frame for Rectangle. The other views produce JPEGs. The long edge is 3840 pixels.
 
 The app starts in English. The language button beside the title opens the chooser again. English, 简体中文, 日本語 and Español are available. A language change preserves the active scene and viewing angle. You can link directly to a language with `?lang=en`, `?lang=zh-CN`, `?lang=ja` or `?lang=es`.
 
@@ -80,10 +86,12 @@ The app includes a world texture and 29 photographs. To open a bundled photograp
 
 ## How the projection works
 
+[View the two current layouts](docs/five-zones-v2.svg)
+
 Four latitude circles at ±45° and ±67.5° define an equatorial belt, two intermediate bands and two polar caps. A numerical mesh maps directions on the sphere to the sheet. Local scale varies across the map, especially near the cut. This viewer is intended for exploration and visual composition.
 
-- [English technical note and equations](docs/method.md)
-- [中文技术说明与投影公式](docs/method.zh-CN.md)
+- [Current projection and equations](docs/method-v2.md) · [现行投影与公式](docs/method-v2.zh-CN.md)
+- [Original technical note](docs/method.md) · [原版技术说明](docs/method.zh-CN.md)
 - [Image credits, data sources and asset licenses](CREDITS.md)
 
-With Node.js 22 or later, run `node tests/math.cjs` to check the sampled orientations, interpolation and inverse mapping. Run `node docs/figure.cjs` to regenerate the illustration from the projection data.
+With Node.js 22 or later, run `node tests/math.cjs` from the project root to check the current projection.

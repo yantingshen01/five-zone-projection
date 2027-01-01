@@ -4,9 +4,10 @@
 let uiLang='en';
 (()=>{
  const strings=[
-  ["More photos","看看更多图片","もっと見る","Ver más fotos"],
   ["Random photo","随机一张","ランダム","Foto al azar"],
-  ["Drop a panorama or a Poly Haven image here","拖动全景图或 Poly Haven 图片到此处","パノラマや Poly Haven の写真をここにドロップ","Suelta aquí una panorámica o foto de Poly Haven"],
+  ["Image address or exact photo title","图片地址或完整作品名","画像のURLまたは作品名","Enlace o título exacto"],
+  ["Reload the Poly Haven HDRI gallery","重新打开 Poly Haven 全景图库","Poly Haven の HDRI 一覧を再読み込み","Volver a cargar la galería HDRI de Poly Haven"],
+  ["Choose a random online panorama","从在线图库随机选一张新图","オンラインからランダムに選択","Elegir una panorámica en línea al azar"],
   ["Five-Zone Projection","五区投影","五帯投影","Proyección de cinco zonas"],
   ["Explore the world map and 360° photos in four views. Adjust the projection, add grid lines and place names, then export a high-resolution image.","用五区投影展开世界地图和全景照片，在展开图、地球仪和环视之间切换，调整轮廓与图层，导出高清画面。","世界地図や360°写真を4つの視点で楽しめます。投影の形や経緯線、地名の表示を調整して高解像度で保存できます。","Explora el mapa del mundo y fotos de 360° en cuatro vistas. Ajusta la proyección, añade la cuadrícula y los nombres geográficos y exporta una imagen de alta resolución."],
   ["Interface language","界面语言","表示言語","Idioma de la interfaz"],
@@ -61,9 +62,7 @@ let uiLang='en';
   ["More options","更多设置","その他の設定","Más opciones"],
   ["Shape","投影外形","投影の形","Forma"],
   ["Round","圆润","楕円","Redonda"],
-  ["Blend","过渡","中間","Mixta"],
   ["Rectangle","矩形","長方形","Rectángulo"],
-  ["Shape from round to rectangular","外形从圆润到矩形","楕円から長方形まで形を調整","Ajustar la forma de redonda a rectangular"],
   ["Layers","显示图层","レイヤー","Capas"],
   ["Zone lines","五区线","境界線","Líneas de zona"],
   ["Graticule","经纬网","経緯線","Retícula"],
@@ -121,7 +120,7 @@ let uiLang='en';
   ["Save your view","保存画面","画面を保存する","Guarda la vista"],
   ["Use Hide labels to remove lines and place names. Select Export to preview and save. Look around preserves your current viewing angle.","用「隐藏标注」去掉辅助线和地名。点「导出」预览并保存，环视会保留当前视角。","「ラベルを隠す」で補助線や地名を消し、「書き出し」でプレビューして保存します。「見回す」では今の視点で保存されます。","Pulsa Ocultar etiquetas para quitar líneas y topónimos. Elige Exportar para previsualizar y guardar. Explorar conserva el ángulo actual."],
   ["How do the four views differ?","四种视图有什么区别？","4つの表示モードの違いは？","¿En qué se diferencian las cuatro vistas?"],
-  ["See every direction in one image, including directly above and below. Start with Round, choose Blend or Rectangle, or drag the slider to fine-tune the outline.","在同一张图里看见四周、头顶和脚下。默认选用「圆润」，也可以选「过渡」「矩形」或拖动滑块微调。","頭上から足元まで全方向を1枚に展開します。初期設定は「楕円」です。「中間」「長方形」を選ぶか、スライダーで微調整できます。","Ves todas las direcciones en una imagen, incluso arriba y abajo. La forma inicial es Redonda. Elige Mixta o Rectángulo o ajusta el contorno con el deslizador."],
+  ["See every direction in one image, including directly above and below. Choose Round or Rectangle for a 16∶9 frame.","在同一张图里看见四周、头顶和脚下。画幅固定为 16∶9，可选「圆润」或「矩形」。","頭上から足元まで全方向を1枚に展開します。画面比率は16∶9で、「楕円」と「長方形」を選べます。","Ves todas las direcciones en una imagen, incluso arriba y abajo. Elige Redonda o Rectángulo en formato 16∶9."],
   ["View Earth from the outside. Available with the world map.","从球外看世界。选择世界地图后就能使用。","地球を外から眺めます。世界地図を選ぶと使えます。","Observa la Tierra desde fuera. Disponible con el mapa del mundo."],
   ["Look out from the center of the sphere. Drag up to look overhead or down to see the ground.","站在球心看四周。向上拖看头顶，向下拖看脚下。","球の中心から周囲を見回します。上にドラッグすると頭上、下にドラッグすると足元が見えます。","Mira desde el centro de la esfera. Arrastra hacia arriba para ver el cielo o hacia abajo para ver el suelo."],
   ["Inspect the entire 2:1 panorama and check its dimensions.","查看完整的 2:1 全景照片，确认尺寸和细节。","横2対縦1のパノラマ全体を表示し、サイズや細部を確認できます。","Examina la panorámica 2:1 completa y comprueba sus dimensiones."],
@@ -131,7 +130,7 @@ let uiLang='en';
   ["When a meridian meets the seam at the back, both edges light up. On the sphere, these two edges form a single meridian.","当一条经线与展开图背面的切缝重合时，左右外沿会同时亮起。把展开图卷回球面，这两条白边就合成一条经线。","経線が裏側の切れ目に重なると左右の縁が同時に光ります。球面に戻すとこの2本は1本の経線になります。","Cuando un meridiano coincide con la unión posterior, se iluminan ambos bordes. En la esfera son un mismo meridiano."],
   ["The horizon snaps more gently as you zoom in. Press R to reset the view. Restore defaults resets all settings for the current mode.","放大后，画面在平视位置的吸附会减弱。按 R 回正，点「恢复默认设置」可重置当前模式。","拡大すると水平への吸着が弱まります。R で視点を戻し、初期設定で現在のモードをリセットできます。","Al ampliar, se suaviza el ajuste al horizonte. Pulsa R para centrar la vista. Restablecer los valores predeterminados reinicia el modo actual."],
   ["How do I find, save or import a panorama?","如何选用、收藏或导入全景照片？","パノラマの検索、登録、読み込み方法は？","¿Cómo busco, guardo o importo panorámicas?"],
-  ["Choose More photos on the map, then select a panorama. You can drag a thumbnail to the top of the gallery or drop a Poly Haven image link onto the viewer. Random photo opens another scene.","在世界地图下方点「看看更多图片」，点任一照片即可打开。也可以把缩略图拖到图库顶部，或把 Poly Haven 图片链接拖到画面上。点「随机一张」可换图。","地図の「もっと見る」から写真を選択します。サムネイルを上部へドラッグするか、Poly Haven の画像リンクを画面にドロップできます。「ランダム」で切り替えます。","Pulsa Ver más fotos y elige una panorámica. Arrastra una miniatura a la parte superior o suelta un enlace de Poly Haven en el visor. Foto al azar abre otra escena."],
+  ["Random photo opens an online panorama. In Online gallery, right-click a Poly Haven photo and choose Copy image address. Click the field above and paste to load it automatically.","「随机一张」会打开一张在线全景。进入「在线图库」，右键点照片，选「复制图片地址」。点击上方输入框，按 Ctrl+V 粘贴即可自动载入。Mac 上按 ⌘V，手机上长按输入框选「粘贴」。","「ランダム」でオンラインのパノラマを開きます。ギャラリーの写真を右クリックし、「画像アドレスをコピー」を選んで上の欄に貼り付けると、自動的に開きます。","Foto al azar abre una panorámica en línea. En la galería, haz clic derecho en una foto y elige «Copiar dirección de imagen». Pégala en el campo superior para abrirla automáticamente."],
 
   ["Select the star to save a favorite. Select the scene name to view the source or copy its link. Your browser remembers favorites and links to the last 12 online photos. Some images need a connection to reopen.","点下方的星标即可收藏。点画面左上角的场景名可查看原作、复制链接。浏览器会保留收藏和最近查看的 12 张在线照片的链接。部分图片再次查看时需要联网。","星マークでお気に入りに追加します。シーン名を押すと出典を開いたりリンクをコピーしたりできます。お気に入りと最近のオンライン写真12枚のリンクはブラウザに保存されます。再表示に通信が必要な写真もあります。","Pulsa la estrella para añadir a favoritos. Pulsa el nombre para ver la fuente o copiar el enlace. El navegador recuerda los favoritos y los enlaces de las últimas 12 fotos en línea. Algunas necesitan conexión para volver a abrirse."],
   ["Choose, drop or paste a 2:1 panorama, such as 4096 × 2048 pixels. Imported photos stay on this device. Only the last one is kept until you refresh the page. In the single-file edition, use the built-in collection offline.","选择、拖入或粘贴 2:1 的全景图，例如 4096 × 2048 像素。导入的照片只在本机处理，保留最近一张，刷新后清除。单文件版断网时可在图库中选择「内置」。","4096 × 2048など横2対縦1の画像を選択、ドロップ、または貼り付けてください。写真は端末内だけで処理し、最後の1枚を再読み込みまで保持します。単一ファイル版では内蔵の写真をオフラインで利用できます。","Elige, arrastra o pega una panorámica 2:1, por ejemplo de 4096 × 2048 píxeles. Las fotos se procesan en este dispositivo. Solo se conserva la última hasta que recargues la página. En la edición de archivo único puedes usar la colección incluida sin conexión."],

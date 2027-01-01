@@ -1,5 +1,9 @@
 # 五区投影
 
+> **原版技术说明** · [查看现行 16∶9 方法](method-v2.zh-CN.md)
+>
+> 本文的每象限 181 × 181 经纬网格、外形间的线性混合、图示和数值验证结果仅适用于[原版代码 6dd7af5](https://github.com/yantingshen01/five-zone-projection/tree/6dd7af5f51c999aeef302c5057036aaa2c2017e4)。复现文末实验时，请在该版本的仓库根目录执行命令。
+
 **将完整球面展开到 16∶9 画幅的数值方法** · [English](method.md)
 
 五区投影把四周、头顶和脚下放在同一张图里。四条纬线界定五个区域。每条视线落在图中的什么位置，取决于相机旋转、参考网格和三角形插值。本文给出展开图的正向和反向计算公式，并用随项目提供的数据检验这些公式。
@@ -68,7 +72,7 @@ $\sigma$ 取 $b$ 的符号。若 $b=0$ 则取俯仰角的符号，两者都为�
 
 ## 3. 网格如何生成
 
-数值定义包括 [assets.js](../assets.js) 中的参考表和 [projection.js](../projection.js) 中的修正函数。只指定四条分区边界，区内仍有无穷多种排布方式。项目直接提供参考表的数值，未包含能从零推导原始表值的解析生成公式。
+数值定义包括 [assets.js](https://github.com/yantingshen01/five-zone-projection/blob/6dd7af5f51c999aeef302c5057036aaa2c2017e4/assets.js) 中的参考表和 [projection.js](https://github.com/yantingshen01/five-zone-projection/blob/6dd7af5f51c999aeef302c5057036aaa2c2017e4/projection.js) 中的修正函数。只指定四条分区边界，区内仍有无穷多种排布方式。项目直接提供参考表的数值，未包含能从零推导原始表值的解析生成公式。
 
 - **平视预设。** `SOFT`、`GRID`、`BASE` 各含 65,522 个单精度浮点数。每个顶点的坐标从偏移量 $2(181j+i)$ 开始。`SOFTRIM`、`GRIDRIM` 各含 136 个外沿点。`smoothShoulder` 平缓 45° 附近的比例变化。`levelChart` 还会平滑靠近外沿的过渡区，并沿经线重新分配纬度 50° 附近的采样点。
 - **极冠。** `fillCaps` 用离散正弦展开拟合 67.5° 边界的角度偏移及其径向导数。设两组正弦系数分别为 $A_n$、$L_n$，令 $B_n=(L_n-nA_n)/2$。取 $r=(180-j)/45$、$\theta_0=iD$，后续修正前的极冠由下式给出。
@@ -151,7 +155,7 @@ node tests/math.cjs
 node docs/figure.cjs
 ```
 
-[验证脚本](../tests/math.cjs) 检查了 55 组外形与俯仰组合。两半网格共计 7,108,200 次三角形检查，未发现有向面积为零或负值的三角形。对 7,920 条内部视线，独立插值公式与程序的归一化屏幕距离误差小于 $10^{-12}$。正向投影再反查后，用单位方向矢量之间的弦长测得的最大误差小于 $10^{-6}$。[制图脚本](figure.cjs) 使用同一套网格数据生成文首示意图。
+[验证脚本](https://github.com/yantingshen01/five-zone-projection/blob/6dd7af5f51c999aeef302c5057036aaa2c2017e4/tests/math.cjs) 检查了 55 组外形与俯仰组合。两半网格共计 7,108,200 次三角形检查，未发现有向面积为零或负值的三角形。对 7,920 条内部视线，独立插值公式与程序的归一化屏幕距离误差小于 $10^{-12}$。正向投影再反查后，用单位方向矢量之间的弦长测得的最大误差小于 $10^{-6}$。[制图脚本](https://github.com/yantingshen01/five-zone-projection/blob/6dd7af5f51c999aeef302c5057036aaa2c2017e4/docs/figure.cjs) 使用同一套网格数据生成文首示意图。
 
 在 40 组外形和俯仰组合中，按上文的样条控制值公式计算内部顶点，所测各坐标与程序结果的偏差均小于 $10^{-6}$ 个网格坐标单位。
 

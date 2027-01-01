@@ -1,5 +1,9 @@
 # Five-Zone Projection
 
+> **Original technical note** · [Read the current 16∶9 method](method-v2.md)
+>
+> The 181 × 181 grid per quadrant, linear interpolation between outlines, diagram and numerical results in this note apply only to the [original implementation at 6dd7af5](https://github.com/yantingshen01/five-zone-projection/tree/6dd7af5f51c999aeef302c5057036aaa2c2017e4). To reproduce the experiments below, run the commands from the root of that revision.
+
 **A numerical method for unfolding a full sphere into a 16∶9 frame** · [中文](method.zh-CN.md)
 
 The viewer shows a full turn of the horizon, the zenith and the nadir on one sheet. Four latitude circles define the five regions. A camera rotation, a calibrated mesh and a triangle interpolation rule determine where each ray lands. This note gives the forward and inverse equations for the unfolded view and measurements that can be repeated with the supplied data.
@@ -68,7 +72,7 @@ Here $\sigma$ is the sign of $b$, taking the sign of pitch on the equator and +1
 
 ## 3. How the mesh is built
 
-The numerical definition includes the reference arrays in [assets.js](../assets.js) and the correction functions in [projection.js](../projection.js). The four zone boundaries alone leave infinitely many possible distributions of rays. The release provides the numerical tables directly. It does not include an analytic generator for the original table values.
+The numerical definition includes the reference arrays in [assets.js](https://github.com/yantingshen01/five-zone-projection/blob/6dd7af5f51c999aeef302c5057036aaa2c2017e4/assets.js) and the correction functions in [projection.js](https://github.com/yantingshen01/five-zone-projection/blob/6dd7af5f51c999aeef302c5057036aaa2c2017e4/projection.js). The four zone boundaries alone leave infinitely many possible distributions of rays. The release provides the numerical tables directly. It does not include an analytic generator for the original table values.
 
 - **Level presets.** `SOFT`, `GRID` and `BASE` each store 65,522 single-precision values. A vertex begins at offset $2(181j+i)$. `SOFTRIM` and `GRIDRIM` store 136 outline points each. `smoothShoulder` softens the scale change near 45°. `levelChart` smooths the outer shoulder and resamples the band around 50° along meridians.
 - **Cap construction.** `fillCaps` fits the angular displacement at the 67.5° ring and its radial derivative by a discrete sine expansion. For the corresponding sine coefficients $A_n$ and $L_n$, set $B_n=(L_n-nA_n)/2$. With $r=(180-j)/45$ and $\theta_0=iD$, the cap before later corrections is
@@ -151,7 +155,7 @@ node tests/math.cjs
 node docs/figure.cjs
 ```
 
-The [test](../tests/math.cjs) checks 55 combinations of shape and pitch. It found no nonpositive orientation in 7,108,200 triangle checks across the two stored halves. For 7,920 interior rays the independent interpolation and the implementation agreed to within $10^{-12}$ in normalized screen distance. The maximum round-trip error in unit-direction chord distance was below $10^{-6}$. The [diagram script](figure.cjs) regenerates the figure using the same mesh data.
+The [test](https://github.com/yantingshen01/five-zone-projection/blob/6dd7af5f51c999aeef302c5057036aaa2c2017e4/tests/math.cjs) checks 55 combinations of shape and pitch. It found no nonpositive orientation in 7,108,200 triangle checks across the two stored halves. For 7,920 interior rays the independent interpolation and the implementation agreed to within $10^{-12}$ in normalized screen distance. The maximum round-trip error in unit-direction chord distance was below $10^{-6}$. The [diagram script](https://github.com/yantingshen01/five-zone-projection/blob/6dd7af5f51c999aeef302c5057036aaa2c2017e4/docs/figure.cjs) regenerates the figure using the same mesh data.
 
 For 40 shape and pitch combinations, the spline control equations above agreed with sampled interior vertices to within $10^{-6}$ chart units per coordinate.
 

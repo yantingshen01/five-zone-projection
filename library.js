@@ -1085,5 +1085,9 @@ const panoramaIndex=[
 ["ivy_beach_afternoon","艾维海滩午后","自然 海岸","beach ocean wave sand coastal tropical coast afternoon partly_cloudy coast outdoor","Ivy Beach Afternoon"],
 ["ivy_beach_boulders","艾维海滩黑礁","自然 海岸","beach coastal sand ocean rocks black basalt boulders volcanic shoreline morning overcast coast outdoor","Ivy Beach Boulders"],
 ["ivy_beach_rock_shelf","艾维海岸岩台","自然 海岸","beach coastal sand ocean rocks dunes rocky shore tropical sea spray sunset clear coast outdoor","Ivy Beach Rock Shelf"],
-["ivy_beach_tidal_pools","艾维礁池夕照","自然 海岸","beach sea spray coastal rocks rock pool tidal pools rocky shoreline sunset clear coast outdoor","Ivy Beach Tidal Pools"]
+["ivy_beach_tidal_pools","艾维礁池夕照","自然 海岸","beach sea spray coastal rocks rock pool tidal pools rocky shoreline sunset clear coast outdoor","Ivy Beach Tidal Pools"],
+["graaff_reinet_street_night","格拉夫里内特街头夜景","城市 夜景","street night urban town outdoor","Graaff Reinet Street Night"],
+["coastal_forest_aerial","海岸森林航拍","自然 海岸","coast aerial forest outdoor","Coastal Forest (Aerial)"],
+["coastal_sunrise_aerial","海岸日出航拍","自然 海岸","coast aerial sunrise outdoor","Coastal Sunrise (Aerial)"],
+["kourion_ancient_amphitheater","库里翁古剧场","自然","sun ancient stadium archaeological site low sun kourion cyprus stone seating greco-roman amphitheater tiered stands roman ruins mediterranean sea sunset clear outdoor","Kourion Ancient Amphitheater"]
 ];

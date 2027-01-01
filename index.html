@@ -90,8 +90,7 @@
    </div>
    <div class="toolrow">
     <div class="actions">
-     <button id="explorePhotos" class="discover-action" data-icon="photos" aria-haspopup="dialog" aria-controls="online"><span>More photos</span></button>
-     <button id="shufflePhoto" class="discover-action" data-icon="shuffle" hidden><span>Random photo</span></button>
+     <button id="shufflePhoto" title="Choose a random online panorama" class="discover-action" data-icon="shuffle"><span>Random photo</span></button>
      <button id="favorite" data-icon="star" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"></button>
      <span class="line"></span>
      <button id="less" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
@@ -123,13 +122,11 @@
   <div class="fields">
    <div id="outlineControls">
     <div id="shapeControls" class="field">
-     <div class="field-title"><h3>Shape</h3><output for="shape" id="amount">0%</output></div>
-     <div class="presets">
+     <div class="field-title"><h3 id="shapeTitle">Shape</h3><span id="frameRatio">16 ∶ 9</span></div>
+     <div class="presets" role="group" aria-labelledby="shapeTitle">
       <button id="soft" data-shape="0">Round</button>
-      <button id="middle" data-shape="50">Blend</button>
       <button id="box" data-shape="100">Rectangle</button>
      </div>
-     <div class="slider"><input type="range" min="0" max="100" step="1" value="0" id="shape" aria-label="Shape from round to rectangular"></div>
     </div>
     <div class="field layers">
      <div class="field-title"><h3>Layers</h3><button id="guides" aria-keyshortcuts="G"></button></div>
@@ -170,29 +167,19 @@
  <div id="collection" class="gallery"><p class="empty" hidden></p></div>
  <button id="searchOnline" class="secondary" data-icon="cloud" hidden>Search the online gallery</button>
 </dialog>
-<dialog id="online" aria-labelledby="onlineTitle">
+<dialog id="online" aria-label="Poly Haven HDRIs">
  <div class="online-head">
-  <div class="title">
-   <span data-icon="cloud"></span><h2 id="onlineTitle">Online gallery</h2>
-   <button type="button" id="libraryHome" class="provider" title="Open the Poly Haven gallery">Poly Haven</button>
-   <a class="license" href="https://polyhaven.com/license" rel="noopener noreferrer" target="_blank" title="View the asset license">CC0</a>
-   <button class="close" data-icon="close" aria-label="Close online gallery" autofocus></button>
-  </div>
-  <div id="photoDrop"><span data-icon="import"></span><span>Drop a panorama or a Poly Haven image here</span></div>
-  <form id="onlineForm" role="search">
-   <label class="search" data-icon="search"><input id="onlineSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Search “sunset” or paste a Poly Haven link" aria-label="Search panoramas or paste a Poly Haven link"></label>
-   <button type="submit" class="primary" hidden id="applyLink">Load</button>
+  <button type="button" id="libraryHome" data-icon="reset" title="Reload the Poly Haven HDRI gallery" aria-label="Reload the Poly Haven HDRI gallery"><span>polyhaven.com</span></button>
+  <form id="onlineForm" autocomplete="off">
+   <label id="photoDrop" data-icon="image">
+    <input type="text" id="onlineSearch" aria-describedby="linkNotice" autocapitalize="off" spellcheck="false" maxlength="2048" placeholder="Image address or exact photo title" aria-label="Image address or exact photo title">
+   </label>
+   <button id="applyLink" type="submit" class="primary" hidden>Load</button>
   </form>
-  <div class="browse-tools">
-   <div id="themes" class="filters" role="group" aria-label="Online gallery categories"></div>
-   <output id="matches"></output>
-  </div>
+  <button class="close" data-icon="close" aria-label="Close online gallery" autofocus></button>
  </div>
- <div id="onlineResults" class="gallery"></div>
- <p id="noMatches" class="empty" hidden></p>
- <button id="resetSearch" class="secondary" hidden>Clear search and filters</button>
- <button id="moreScenes" hidden>Load more</button>
- <div id="networkNotice" role="status" hidden><span>Some images couldn’t load. Check your connection.</span><button id="retryThumbs">Retry</button></div>
+ <p id="linkNotice" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+ <div id="havenView"><span id="havenWait" role="status">Poly Haven</span></div>
 </dialog>
 <dialog id="detailsSheet" aria-labelledby="sceneTitle">
  <div class="title"><h2 id="sceneTitle"></h2><button class="close" data-icon="close" aria-label="Close scene details" autofocus></button></div>
@@ -231,7 +218,7 @@
  </div>
  <details><summary>How do the four views differ?</summary>
   <dl class="explain">
-   <dt>Five zones</dt><dd>See every direction in one image, including directly above and below. Start with Round, choose Blend or Rectangle, or drag the slider to fine-tune the outline.</dd>
+   <dt>Five zones</dt><dd>See every direction in one image, including directly above and below. Choose Round or Rectangle for a 16∶9 frame.</dd>
    <dt>Globe</dt><dd>View Earth from the outside. Available with the world map.</dd>
    <dt>Look around</dt><dd>Look out from the center of the sphere. Drag up to look overhead or down to see the ground.</dd>
    <dt>Original</dt><dd>Inspect the entire 2:1 panorama and check its dimensions.</dd>
@@ -244,7 +231,7 @@
   <p>The horizon snaps more gently as you zoom in. Press R to reset the view. Restore defaults resets all settings for the current mode.</p>
  </details>
  <details><summary>How do I find, save or import a panorama?</summary>
-  <p>Choose More photos on the map, then select a panorama. You can drag a thumbnail to the top of the gallery or drop a Poly Haven image link onto the viewer. Random photo opens another scene.</p>
+  <p>Random photo opens an online panorama. In Online gallery, right-click a Poly Haven photo and choose Copy image address. Click the field above and paste to load it automatically.</p>
   <p>Select the star to save a favorite. Select the scene name to view the source or copy its link. Your browser remembers favorites and links to the last 12 online photos. Some images need a connection to reopen.</p>
   <p>Choose, drop or paste a 2:1 panorama, such as 4096 × 2048 pixels. Imported photos stay on this device. Only the last one is kept until you refresh the page. In the single-file edition, use the built-in collection offline.</p>
  </details>
