@@ -14,7 +14,7 @@ It shows both poles, which [traditional Mercator maps](https://pro.arcgis.com/en
 
 Drag to rotate the view. Scroll in to move inside the panorama, then scroll back out to unfold it. Choose **Round** or **Rectangle** to see the same five zones in a 16∶9 frame.
 
-[Hugging Face app](https://thefan123-five-zone-projection.static.hf.space/index.html?lang=en) · [中文地图](https://yantingshen01.github.io/five-zone-projection/?lang=zh-CN) · [Project overview](docs/overview.md) · [Original projection diagram](docs/five-zones.svg)
+[Hugging Face app](https://thefan123-five-zone-projection.static.hf.space/index.html?lang=en) · [中文地图](https://yantingshen01.github.io/five-zone-projection/?lang=zh-CN) · [Project overview](docs/overview.md)
 
 ## 360° photography
 
@@ -49,17 +49,32 @@ Follow the glass roof as the view swings from one arcade to the next. You can se
 
 ## Technical notes
 
-**Current 16∶9 projection** · [Method and implementation](docs/method-v2.md) · [现行投影方法与实现](docs/method-v2.zh-CN.md)
+### Illustrated technical note · 16∶9 projection
 
-### Original technical note (archived)
+Follow the cut from the globe to the map’s edges, compare **Round** and **Rectangle**, and see how the spacing between two points changes as the view rotates. The six-page guide includes the direction equations, numerical checks and a 360° photograph of the Chapel Rotunda.
 
-The original note explains the five zones and documents the first numerical implementation. Its 181 × 181 grid per quadrant, continuous shape interpolation and measured errors apply to that version only. The animations above illustrate the original design.
+<a href="docs/Five-Zone-Projection-Technical-Note-v2.pdf"><img src="docs/Five-Zone-Projection-v2-cover.jpg" width="270" alt="Five-Zone Projection, illustrated technical note v2. The rounded world map and a scale showing the latitude range of each zone."></a>
+
+**PDF** · [English](docs/Five-Zone-Projection-Technical-Note-v2.pdf) · [简体中文](docs/Five-Zone-Projection-Technical-Note-v2.zh-CN.pdf)
+
+**On GitHub** · [Method and implementation](docs/method-v2.md) · [现行投影方法与实现](docs/method-v2.zh-CN.md)
+
+The unfolding animations above illustrate the original design. The guide shows the two layouts in the current viewer.
+
+<details>
+<summary>Original technical note (archived) · 初版技术笔记（存档）</summary>
+
+The first implementation used a 181 × 181 grid per quadrant and continuous interpolation between outlines. Its measurements apply only to that version.
 
 <a href="docs/Five-Zone-Projection-Technical-Note.pdf"><img src="docs/Five-Zone-Projection-Cover.png" width="240" alt="Five-Zone Projection technical note. A world map centered at 150° E shows both poles and four gold zone boundaries."></a>
 
 **English** · [Read the PDF](docs/Five-Zone-Projection-Technical-Note.pdf) · [Cover image](docs/Five-Zone-Projection-Cover.png)
 
 **简体中文** · [阅读 PDF](docs/Five-Zone-Projection-Technical-Note.zh-CN.pdf) · [高清封面](docs/Five-Zone-Projection-Cover.zh-CN.png)
+
+[Original method](docs/method.md) · [原版技术说明](docs/method.zh-CN.md) · [Original projection diagram](docs/five-zones.svg)
+
+</details>
 
 ## Try it
 
@@ -91,7 +106,6 @@ The app includes a world texture and 29 photographs. To open a bundled photograp
 Four latitude circles at ±45° and ±67.5° define an equatorial belt, two intermediate bands and two polar caps. A numerical mesh maps directions on the sphere to the sheet. Local scale varies across the map, especially near the cut. This viewer is intended for exploration and visual composition.
 
 - [Current projection and equations](docs/method-v2.md) · [现行投影与公式](docs/method-v2.zh-CN.md)
-- [Original technical note](docs/method.md) · [原版技术说明](docs/method.zh-CN.md)
 - [Image credits, data sources and asset licenses](CREDITS.md)
 
 With Node.js 22 or later, run `node tests/math.cjs` from the project root to check the current projection.
