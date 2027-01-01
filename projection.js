@@ -802,7 +802,9 @@ function graphics(){
    const gridOpacity=o.photo==='world'?.56:.77;
    gl.uniform4f(lines,initialFront(o.photo)/360,o.wire?1:o.grid?gridOpacity:0,
      o.zones||o.wire?1:0,Math.max(.43,Math.min(w/1440,h/810)));
-   const dense=camera===1||camera===7&&o.rect?1:camera===7?soften((o.immersion-.79)/.21):0;
+   // Both unfolded layouts use the same 11.25° spacing. Add half steps
+   // within the two high-latitude bands only as Look around takes over.
+   const dense=camera===1?1:camera===7?soften((o.immersion-.79)/.21):0;
    gl.uniform3f(guideAlpha,guideOpacity(o),guideOpacity(o,true),dense);
    gl.uniform1f(wireMix,(camera===7||camera===1)&&o.wire?1:0);
    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
